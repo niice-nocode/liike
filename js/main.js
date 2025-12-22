@@ -1,4 +1,7 @@
 import './detect-scroll.js';
-import './form-validation.js';
-import './lenis-smoothscroll.js';
-import './update-year.js';
+import './stickers.js';
+import './tab.js';
+import './faq.js';
+import './counter.js';
+import './slider.js';  
+import './price-switch.js';
