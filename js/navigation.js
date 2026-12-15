@@ -48,6 +48,34 @@ function initNavPill() {
   });
 }
 
+// Light/dark backgrounds: find what sits under the menu bar and switch the text colour.
+// Webflow: add data-nav-theme="light" (or "dark") to sections/elements; nearest one wins.
+function initNavTheme() {
+  const nav = document.querySelector('[data-navigation-status]');
+  const menu = document.querySelector('[data-nav-menu]');
+  if (!nav || !menu) return;
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (!menu.offsetParent) return; // hidden (mobile)
+    const r = menu.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const stack = document.elementsFromPoint(x, y);
+    const under = stack.find((el) => !nav.contains(el));
+    const themed = under && under.closest('[data-nav-theme]');
+    const theme = themed ? themed.getAttribute('data-nav-theme') : 'dark';
+    if (nav.getAttribute('data-nav-on') !== theme) nav.setAttribute('data-nav-on', theme);
+  };
+  const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  if (window.lenis) window.lenis.on('scroll', request);
+  update();
+}
+
 function initCenteredScalingNavigationBar() {
   const navigationInnerItems = document.querySelectorAll("[data-navigation-item]")
   
@@ -108,6 +136,7 @@ function initCenteredScalingNavigationBar() {
 
 function initNavigation() {
   initNavPill();
+  initNavTheme();
   initCenteredScalingNavigationBar();
 }
 
