@@ -1,7 +1,7 @@
-# niice-basics
-# 🌐 Webflow Scripts – [Projectnaam]
+# liike
+# 🌐 Webflow Scripts – Liike
 
-Dit project bevat alle custom scripts en styles voor het [Projectnaam] Webflow-project.  
+Dit project bevat alle custom scripts en styles voor het Liike Webflow-project.  
 Het is opgezet volgens de team no-code werkwijze: lokale ontwikkeling met GitHub-sync en integratie in Webflow via RawGitHack (development) en jsDelivr (production).
 
 ---
