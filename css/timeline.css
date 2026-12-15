@@ -1,0 +1,55 @@
+/* ------------------------- Timeline (community) ------------------------- */
+/* Liike: posts scroll up from the bottom over a sticky photo, like a real feed.
+   Lanes cycle per post (set by js/timeline.js as data-timeline-lane):
+   0 = right, 1 = left, 2 = centre-right. Values follow Figma (1500 px frame). */
+
+[data-timeline-item] {
+  --timeline-x: 71.6%;
+  --timeline-gap: 2.5em;
+  --timeline-story-rotate: 17.07deg;
+  --timeline-message-rotate: -6.28deg;
+  --timeline-message-x: 4.6875em;
+  margin-left: var(--timeline-x);
+}
+
+[data-timeline-item] + [data-timeline-item] { margin-top: var(--timeline-gap); }
+
+[data-timeline-lane="1"] {
+  --timeline-x: 11.2%;
+  --timeline-story-rotate: -23.33deg;
+  --timeline-message-rotate: 2.69deg;
+  --timeline-message-x: -6.625em;
+}
+
+[data-timeline-lane="2"] {
+  --timeline-x: 55.7%;
+  --timeline-gap: 15.3em;
+  --timeline-story-rotate: 9.13deg;
+  --timeline-message-rotate: -4.17deg;
+  --timeline-message-x: -8.8em;
+}
+
+[data-timeline-story] { transform: rotate(var(--timeline-story-rotate)); }
+
+[data-timeline-message] {
+  left: var(--timeline-message-x);
+  bottom: -2.5em;
+  transform: rotate(var(--timeline-message-rotate));
+}
+
+/* Safari needs the prefixed blur */
+.timeline_message { -webkit-backdrop-filter: blur(10px); }
+
+/* Tablet: pull the lanes in a bit so bubbles stay on screen */
+@media (max-width: 991px) {
+  [data-timeline-item] { --timeline-x: 62%; }
+  [data-timeline-lane="1"] { --timeline-x: 14%; }
+  [data-timeline-lane="2"] { --timeline-x: 48%; }
+}
+
+/* Mobile: right / left / centre, bubbles tucked under the story */
+@media (max-width: 767px) {
+  [data-timeline-item] { --timeline-x: calc(100% - 17em); --timeline-message-x: -3em; }
+  [data-timeline-lane="1"] { --timeline-x: 3em; --timeline-message-x: 3em; }
+  [data-timeline-lane="2"] { --timeline-x: calc(50% - 6em); --timeline-gap: 9em; --timeline-message-x: -4em; }
+}
