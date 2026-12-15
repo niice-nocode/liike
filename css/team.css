@@ -1,0 +1,17 @@
+/* ------------------------- Team ------------------------- */
+/* Highlight block behind one word of the title (Figma: #3805F5, -1.78deg) */
+.team_heading-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--base-color-brand--blue, #3805f5);
+  transform: rotate(-1.78deg);
+}
+
+/* Until js/team.js has picked the random members, only show the first ones */
+[data-team]:not([data-team-ready]) [data-team-item]:nth-child(n+5) { display: none; }
+
+.team_profile { -webkit-backdrop-filter: blur(30px); }
+
+[data-momentum-hover-target] { will-change: transform; }

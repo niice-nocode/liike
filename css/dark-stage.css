@@ -1,0 +1,25 @@
+/* ------------------------- Dark Stage ------------------------- */
+/* Liike: dark blue panel with a sticky gradient background. Sections in its slot
+   (Team, CTA Video, Footer) scroll over it. Gradient rebuilt from Figma (Footer-bg). */
+
+.dark-stage_bg {
+  background-color: #140151;
+  background-image:
+    linear-gradient(-2.21deg, #3805f5 1.95%, rgba(20, 1, 81, 0) 54.37%),
+    radial-gradient(ellipse 72% 120% at 68.4% -12.5%, rgba(56, 5, 245, 0.5) 0%, rgba(38, 3, 163, 0.25) 50%, rgba(20, 1, 81, 0) 100%),
+    radial-gradient(ellipse 62% 105% at 9.9% 31.5%, rgba(0, 255, 240, 0.5) 0%, rgba(4, 201, 206, 0.4) 18%, rgba(9, 147, 172, 0.28) 36%, rgba(14, 74, 126, 0.14) 55%, rgba(20, 1, 81, 0) 75%);
+}
+
+/* Grain (stands in for the stone texture; tiny inline SVG, no extra request) */
+.dark-stage_bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+}
+
+/* The tab sits on the panel edge; keep it above the previous section */
+.dark-stage_component { z-index: 1; }
