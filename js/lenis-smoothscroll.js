@@ -13,6 +13,8 @@ if (Webflow.env("editor") === undefined) {
     requestAnimationFrame(raf);
   }
   requestAnimationFrame(raf);
+  // Liike: expose for other modules (navigation stops/starts scrolling while the mobile menu is open)
+  window.lenis = lenis;
 }
 $("[data-lenis-start]").on("click", function () {
   lenis.start();

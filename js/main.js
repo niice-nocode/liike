@@ -14,3 +14,4 @@ import './sticker.js';
 import './timeline.js';
 import './momentum-hover.js';
 import './cta-video.js';
+import './navigation.js';
