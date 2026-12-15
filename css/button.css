@@ -1,0 +1,89 @@
+/* ------------------------- Button (based on Osmo Button 044) -------------------------
+   Structure in Webflow (Client-First classes):
+   a.button
+     span.button_bg
+     span.button_inner
+       span.button_text-wrap
+         span.button_text
+       span.button_label   (optional, e.g. "+8")
+   Variant: .button.is-secondary (white bg, brand text)
+   Hover from a parent: add [data-hover] to the parent element.
+------------------------------------------------------------------------------------- */
+
+:root {
+  --button-color-focus: var(--base-color-system--focus-state);
+  --button-radius: 0.375rem;
+  --button-focus-inset: -0.125em;
+  --button-text-duplicate-distance: 2.5em;
+  --button-hover-scale: 0.955, 0.925;
+  --button-hover-rotate: -3deg;
+  --button-click-scale: 1.065 1.095;
+  --button-ease-click: cubic-bezier(0.4, 0, 0.2, 1);
+  --button-ease-hover: linear(0, 0.55 7.5%, 0.85 12%, 0.95 14%, 1.03 16.5%, 1.09 20%, 1.13 22%, 1.14 23%, 1.15 24.5%, 1.15 26%, 1.13 28%, 1.11 31%, 1.05 39%, 1.02 43%, 0.99 47%, 0.98 52%, 0.97 59%, 1.002 81%, 1);
+  --button-ease-focus: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Variant: secondary */
+.button.is-secondary .button_bg {
+  background-color: var(--background-color--background-primary);
+}
+
+.button {
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 0.15s var(--button-ease-click);
+}
+
+.button::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: var(--button-focus-inset);
+  border-radius: var(--button-radius);
+  transition: transform 0.65s var(--button-ease-hover), box-shadow 0.3s var(--button-ease-focus);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.button:active {
+  scale: var(--button-click-scale);
+}
+
+.button:is(:focus-visible)::after {
+  box-shadow: 0 0 0 0.125em var(--button-color-focus);
+  transform: scale(var(--button-hover-scale)) rotate(var(--button-hover-rotate));
+  transition-delay: 0.05s;
+}
+
+.button_bg,
+.button_inner,
+.button_text-wrap {
+  transition: transform 0.65s var(--button-ease-hover);
+}
+
+.button_text {
+  will-change: transform;
+  text-shadow: 0px var(--button-text-duplicate-distance) currentColor;
+  transition: transform 0.65s var(--button-ease-hover);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:is(:hover, :focus-visible) .button_bg,
+  .button:is(:hover, :focus-visible) .button_inner,
+  [data-hover]:is(:hover, :focus-visible) .button .button_bg,
+  [data-hover]:is(:hover, :focus-visible) .button .button_inner {
+    transform: scale(var(--button-hover-scale)) rotate(var(--button-hover-rotate));
+    transition-delay: 0.05s;
+  }
+
+  .button:is(:hover, :focus-visible) .button_text-wrap,
+  [data-hover]:is(:hover, :focus-visible) .button .button_text-wrap {
+    transform: rotate(calc(var(--button-hover-rotate) * -1));
+    transition-delay: 0.05s;
+  }
+
+  .button:is(:hover, :focus-visible) .button_text,
+  [data-hover]:is(:hover, :focus-visible) .button .button_text {
+    transform: translate3d(0, calc(var(--button-text-duplicate-distance) * -1), 0);
+    transition-delay: 0.05s;
+  }
+}
