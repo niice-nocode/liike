@@ -58,7 +58,7 @@ function initNavTheme() {
 
   const update = () => {
     ticking = false;
-    if (!menu.offsetParent) return; // hidden (mobile)
+    if (!menu.getClientRects().length) return; // hidden (mobile); offsetParent is null for fixed elements
     const r = menu.getBoundingClientRect();
     const x = r.left + r.width / 2;
     const y = r.top + r.height / 2;
