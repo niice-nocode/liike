@@ -24,8 +24,15 @@ function initCtaVideo() {
     if (!track || !media) return;
 
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const endW = () => Math.min(window.innerWidth - rem() * (window.innerWidth < 768 ? 2.5 : 5), rem() * 88.625);
-    const endH = () => Math.min(endW() * ratio, window.innerHeight - rem() * 4);
+    const isMobile = () => window.innerWidth < 768;
+    // Desktop/tablet: landscape like Figma (1418x787). Mobile: grow to a portrait, near full-screen
+    // frame instead (the screen is narrow, so landscape would barely grow and leave empty space).
+    const endW = () => isMobile()
+      ? window.innerWidth - rem() * 2.5
+      : Math.min(window.innerWidth - rem() * 5, rem() * 88.625);
+    const endH = () => isMobile()
+      ? Math.min(endW() * (1440 / 1080), window.innerHeight - rem() * 6)
+      : Math.min(endW() * ratio, window.innerHeight - rem() * 4);
 
     if (reduceMotion) {
       gsap.set(media, { width: endW(), height: endH() });
