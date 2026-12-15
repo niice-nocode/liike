@@ -12,26 +12,19 @@
 /* Until js/team.js has picked the random members, only show the first ones */
 [data-team]:not([data-team-ready]) [data-team-item]:nth-child(n+5) { display: none; }
 
-/* Progressive blur: the blur fades in from the top of the profile area (Figma: blur 30 on the card bottom).
-   Separate layer so the mask doesn't fade the text; own radius so the corners stay round
-   (backdrop-filter can ignore the card's overflow clip in Chromium/Safari). */
-.team_card { isolation: isolate; }
+/* Progressive blur (Figma: blur 30 on the card bottom, fading in upwards).
+   Five stacked backdrop-blur layers, each a bit lower and stronger, so the blur builds up
+   gradually without relying on mask-image (which some browsers ignore on backdrop-filter).
+   Webflow: .team_card > .team_blur > 5x .team_blur-layer (between photo and profile). */
+.team_blur {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.18) 100%);
+}
+.team_blur-layer { -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b)); }
+.team_blur-layer:nth-child(1) { height: 100%; --b: 1px; }
+.team_blur-layer:nth-child(2) { height: 82%;  --b: 3px; }
+.team_blur-layer:nth-child(3) { height: 64%;  --b: 8px; }
+.team_blur-layer:nth-child(4) { height: 48%;  --b: 16px; }
+.team_blur-layer:nth-child(5) { height: 34%;  --b: 30px; }
 .team_profile { z-index: 1; }
-.team_profile { border-radius: 0 0 1.5rem 1.5rem; }
-.team_profile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  -webkit-backdrop-filter: blur(30px);
-  backdrop-filter: blur(30px);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
-}
-@media screen and (max-width: 767px) {
-  .team_profile { border-radius: 0 0 1rem 1rem; }
-}
 
 [data-momentum-hover-target] { will-change: transform; }
