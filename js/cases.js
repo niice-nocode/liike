@@ -1,0 +1,91 @@
+// ------------------------- Cases (homepage) -------------------------
+// Liike custom script for the homepage cases list (CMS: Projecten, filter "Toon op homepage", max 3).
+// Webflow structure:
+//   section.section_cases
+//     Collection List Wrapper.cases_collection [data-cases]
+//       Collection List.cases_list
+//         Collection Item.cases_item [data-stacking-cards-item]   (background: CMS colour, bound natively in Webflow)
+//           .cases_card-top > ... [data-case-count]                       -> "01/03"
+//           .cases_stories [data-stacking-cards-img] [data-cases-stories]
+//             .cases_story [data-cases-story="left|center|right"]
+//
+// 1. Case counter "01/03" based on the number of cases shown.
+// 2. The three story cards pop in like a dealt hand of cards: the middle card first,
+//    then the side cards fan out from behind it to their tilted resting position.
+//    The resting positions live in the Webflow classes; GSAP animates *from* a stacked state
+//    and clears its inline styles afterwards, so the layout keeps scaling with rem.
+
+const pad = (n) => String(n).padStart(2, '0');
+
+function applyCaseCount(items) {
+  const total = items.length;
+  items.forEach((item, i) => {
+    const el = item.querySelector('[data-case-count]');
+    if (el) el.textContent = `${pad(i + 1)}/${pad(total)}`;
+  });
+}
+
+function initStoryPopIn(items) {
+  if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  items.forEach((item) => {
+    const stories = item.querySelector('[data-cases-stories]');
+    if (!stories) return;
+    const center = stories.querySelector('[data-cases-story="center"]');
+    const sides = stories.querySelectorAll('[data-cases-story="left"], [data-cases-story="right"]');
+    if (!center) return;
+
+    const tl = gsap.timeline({
+      paused: true,
+      onComplete: () => gsap.set([center, ...sides], { clearProps: 'transform,opacity,visibility' })
+    });
+
+    // Middle card pops up from below, slightly tilted, and settles with an overshoot
+    tl.from(center, {
+      yPercent: 35,
+      scale: 0.7,
+      rotation: -6,
+      autoAlpha: 0,
+      duration: 0.75,
+      ease: 'back.out(1.6)'
+    });
+
+    // Side cards start stacked behind the middle card and are dealt outwards
+    tl.from(sides, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 0.92,
+      duration: 0.85,
+      ease: 'back.out(1.3)',
+      stagger: 0.08
+    }, '-=0.4');
+    tl.from(sides, { autoAlpha: 0, duration: 0.2, ease: 'none', stagger: 0.08 }, '<');
+
+    ScrollTrigger.create({
+      trigger: stories,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => tl.play()
+    });
+  });
+}
+
+function initCases() {
+  document.querySelectorAll('[data-cases]').forEach((wrapper) => {
+    if (wrapper.hasAttribute('data-cases-initialized')) return;
+    wrapper.setAttribute('data-cases-initialized', '');
+    const items = [...wrapper.querySelectorAll('[data-stacking-cards-item]')];
+    if (!items.length) return;
+    applyCaseCount(items);
+    initStoryPopIn(items);
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCases);
+} else {
+  initCases();
+}

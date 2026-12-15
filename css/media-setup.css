@@ -1,0 +1,10 @@
+/* ------------------------- Media Setup by Osmo (Webflow custom CSS) ------------------------- */
+[data-media-init] [data-media-placeholder] {
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+[data-media-init][data-media-status="playing"] [data-media-placeholder],
+[data-media-init][data-media-status="paused"] [data-media-placeholder] {
+  visibility: hidden;
+  opacity: 0;
+}
