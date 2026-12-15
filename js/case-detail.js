@@ -130,6 +130,16 @@ function initFeed() {
   document.querySelectorAll('[data-case-feed]').forEach((feed) => feed.setAttribute('data-lenis-prevent', ''));
 }
 
+// 6. "Meer socials": Webflow outputs "#" for the card link inside the related-cases list on the
+//    template page, so the link is built from the case slug ([data-case-slug]).
+function initRelatedLinks() {
+  document.querySelectorAll('[data-case-related] [data-case-slug]').forEach((link) => {
+    const slug = (link.getAttribute('data-case-slug') || '').trim();
+    const href = link.getAttribute('href') || '';
+    if (slug && (!href || href === '#')) link.setAttribute('href', `/projecten/${slug}`);
+  });
+}
+
 function initCaseDetail() {
   initCaseColor();
   initHeroSwap();
@@ -137,6 +147,7 @@ function initCaseDetail() {
   hideEmptyReactions();
   initSocialLinks();
   initFeed();
+  initRelatedLinks();
 }
 
 if (document.readyState === 'loading') {
