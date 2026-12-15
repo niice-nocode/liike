@@ -28,7 +28,7 @@ const DESIGN = {
 const BREAKPOINTS = [
   { max: 479, leftCx: 20, rightCx: 20, rx: 70, minScale: 0.38, maxScale: 0.58 },
   { max: 767, leftCx: 40, rightCx: 40, rx: 90, minScale: 0.45, maxScale: 0.68 },
-  { max: 991, leftCx: 110, rightCx: 110, rx: 130, minScale: 0.55, maxScale: 0.85 },
+  { max: 991, leftCx: 70, rightCx: 70, rx: 95, minScale: 0.5, maxScale: 0.75 },
 ];
 const geometryFor = (w) => ({ ...DESIGN, ...(BREAKPOINTS.find((b) => w <= b.max) || {}) });
 
