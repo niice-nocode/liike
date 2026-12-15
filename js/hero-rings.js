@@ -24,6 +24,14 @@ const DESIGN = {
   maxScale: 1,       // card scale at the front of the ring (160px)
 };
 
+// Smaller screens: rings hug the edges and shrink so the title stays free
+const BREAKPOINTS = [
+  { max: 479, leftCx: 20, rightCx: 20, rx: 70, minScale: 0.38, maxScale: 0.58 },
+  { max: 767, leftCx: 40, rightCx: 40, rx: 90, minScale: 0.45, maxScale: 0.68 },
+  { max: 991, leftCx: 110, rightCx: 110, rx: 130, minScale: 0.55, maxScale: 0.85 },
+];
+const geometryFor = (w) => ({ ...DESIGN, ...(BREAKPOINTS.find((b) => w <= b.max) || {}) });
+
 const SPIN_DURATION = 40;   // seconds per full revolution at rest
 const SCROLL_FACTOR = 0.004; // how much scroll velocity boosts the spin
 const MAX_BOOST = 12;        // max extra timeScale while scrolling
@@ -50,22 +58,24 @@ function initHeroRings() {
 
   let unit = 1;
   let width = 0;
+  let geo = DESIGN;
   const measure = () => {
     unit = root.offsetHeight / DESIGN.height;
     width = root.offsetWidth;
+    geo = geometryFor(window.innerWidth);
   };
 
   const state = { angle: 0 };
 
   const render = () => {
-    const rx = DESIGN.rx * unit;
-    const ry = DESIGN.ry * unit;
-    const cy = DESIGN.cy * unit;
-    const range = DESIGN.maxScale - DESIGN.minScale;
+    const rx = geo.rx * unit;
+    const ry = geo.ry * unit;
+    const cy = geo.cy * unit;
+    const range = geo.maxScale - geo.minScale;
 
     for (const ring of rings) {
       const isLeft = ring.side === 'left';
-      const cx = isLeft ? DESIGN.leftCx * unit : width - DESIGN.rightCx * unit;
+      const cx = isLeft ? geo.leftCx * unit : width - geo.rightCx * unit;
       // Right ring starts half a turn ahead so its front faces the title
       const phase = isLeft ? 0 : Math.PI;
 
@@ -77,7 +87,7 @@ function initHeroRings() {
         // Front of the ring = the side facing the title
         const depth = isLeft ? cos : -cos;          // -1 back … 1 front
         const t = (depth + 1) / 2;                    // 0 back … 1 front
-        const scale = DESIGN.minScale + range * t;
+        const scale = geo.minScale + range * t;
         const z = Math.round(t * 100);
 
         card.el.style.transform =
