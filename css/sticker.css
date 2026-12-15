@@ -42,3 +42,14 @@
     scale: 1.03;
   }
 }
+
+/* Hero title lines: the text box of line 1 overlaps the label above it.
+   Only the coloured block of a line reacts to the mouse, so the label stays hoverable
+   and a line only tilts when you're actually on its block. */
+[data-hover-tilt^="line"] {
+  pointer-events: none;
+}
+
+[data-hover-tilt^="line"] > .hero_title-bg {
+  pointer-events: auto;
+}
