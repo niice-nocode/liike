@@ -1,7 +1,8 @@
 // ------------------------- Cases (homepage) -------------------------
 // Liike custom script for the homepage cases list (CMS: Projecten, filter "Toon op homepage", max 3).
 // Stacking is based on Osmo "Stacking Cards Parallax", rebuilt as a pinned stack so every case
-// stays in view long enough to read the stats, and the label above the list stays attached.
+// stays in view long enough to read the stats, and the label above the list stays attached
+// (the whole section is pinned).
 //
 // Webflow structure:
 //   section.section_cases
@@ -139,13 +140,21 @@ function initCases() {
       tl.to({}, { duration: HOLD }); // hold on this case
     });
 
+    // Pin the whole section (label + cases) so the label always stays attached to the stack.
+    // Desktop: pinned at the top. Mobile (short cases): pinned in the middle of the screen.
+    // Taller than the screen: pinned bottom-aligned so the stats stay visible.
+    const pinTarget = wrapper.closest('section') || list;
+    const pinStart = () => {
+      if (pinTarget.offsetHeight > window.innerHeight) return 'bottom bottom';
+      return window.innerWidth < 768 ? 'center center' : 'top top';
+    };
+
     ScrollTrigger.create({
       animation: tl,
-      trigger: list,
-      // Pin at the top; if a case is taller than the screen, pin it bottom-aligned so the stats stay visible
-      start: () => (list.offsetHeight > window.innerHeight ? 'bottom bottom' : 'top top'),
+      trigger: pinTarget,
+      pin: pinTarget,
+      start: pinStart,
       end: () => `+=${tl.duration() * list.offsetHeight * 0.85}`,
-      pin: true,
       pinSpacing: true,
       scrub: 0.4,
       invalidateOnRefresh: true
