@@ -25,19 +25,23 @@ function initStickers() {
     gsap.registerPlugin(ScrollTrigger);
     const delay = parseFloat(sticker.getAttribute('data-sticker-delay')) || 0;
 
+    // Resting tilt from Webflow (CSS "rotate"). GSAP takes over rotation while animating,
+    // so we animate towards that same angle and hand it back to CSS afterwards (no jump).
+    const rest = parseFloat(getComputedStyle(sticker).rotate) || 0;
+
     // Start state: small, twisted and invisible
-    gsap.set(sticker, { scale: 0.2, rotation: -24, autoAlpha: 0, transformOrigin: '30% 60%' });
+    gsap.set(sticker, { scale: 0.2, rotation: rest - 24, autoAlpha: 0, transformOrigin: '30% 60%' });
     sticker.setAttribute('data-sticker-ready', '');
 
     const tl = gsap.timeline({
       paused: true,
       delay,
-      onComplete: () => gsap.set(sticker, { clearProps: 'transform,opacity,visibility' })
+      onComplete: () => gsap.set(sticker, { clearProps: 'transform,rotate,opacity,visibility' })
     });
 
     // Slap: shoots in slightly too big, then settles with a springy wobble
     tl.to(sticker, { autoAlpha: 1, duration: 0.12, ease: 'none' })
-      .to(sticker, { scale: 1, rotation: 0, duration: 0.9, ease: 'elastic.out(1, 0.5)' }, 0);
+      .to(sticker, { scale: 1, rotation: rest, duration: 0.9, ease: 'elastic.out(1, 0.5)' }, 0);
 
     ScrollTrigger.create({
       trigger: sticker,
