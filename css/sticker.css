@@ -1,21 +1,44 @@
-/* ------------------------- Sticker -------------------------
+/* ------------------------- Sticker + hover tilt -------------------------
    Pop-in in js/sticker.js. Hidden until the script has set its start state (no flash),
-   only when JS runs (Webflow adds .w-mod-js to <html>). */
+   only when JS runs (Webflow adds .w-mod-js to <html>).
+
+   Hover tilt (CSS only), with a springy ease:
+   - [data-sticker] > *               sticker label tilts -5deg and grows 5%
+   - [data-hover-tilt]                same effect on any element (e.g. the hero label)
+   - [data-hover-tilt="line-left"]    subtle version for big title lines: -2deg, +3%
+   - [data-hover-tilt="line-right"]   subtle version, other direction: 2deg, +3% */
 .w-mod-js:not(.wf-design-mode) [data-sticker]:not([data-sticker-ready]) {
   visibility: hidden;
-}
-
-[data-sticker] > * {
-  transition: rotate 0.6s var(--sticker-ease-hover), scale 0.6s var(--sticker-ease-hover);
 }
 
 :root {
   --sticker-ease-hover: linear(0, 0.55 7.5%, 0.85 12%, 0.95 14%, 1.03 16.5%, 1.09 20%, 1.13 22%, 1.14 23%, 1.15 24.5%, 1.15 26%, 1.13 28%, 1.11 31%, 1.05 39%, 1.02 43%, 0.99 47%, 0.98 52%, 0.97 59%, 1.002 81%, 1);
 }
 
+[data-sticker] > *,
+[data-hover-tilt] {
+  transition: rotate 0.6s var(--sticker-ease-hover), scale 0.6s var(--sticker-ease-hover);
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  [data-sticker]:hover > * {
+  [data-sticker]:hover > *,
+  [data-hover-tilt]:hover {
     rotate: -5deg;
     scale: 1.05;
+  }
+
+  /* Title lines overlap a little: bring the hovered line to the front */
+  [data-hover-tilt^="line"]:hover {
+    z-index: 1;
+  }
+
+  [data-hover-tilt="line-left"]:hover {
+    rotate: -2deg;
+    scale: 1.03;
+  }
+
+  [data-hover-tilt="line-right"]:hover {
+    rotate: 2deg;
+    scale: 1.03;
   }
 }
