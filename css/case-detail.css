@@ -26,3 +26,13 @@
 @media (prefers-reduced-motion: reduce) {
   [data-case-hero-stories] .cases_story[data-case-slot] { transition: none; }
 }
+
+/* Intro → topics: topic cards stack like the homepage cases (js/stacking-cards.js) */
+.case-topics_item:first-child { margin-top: 0; }
+.case-topics_label { color: var(--case-color, #3805f5); }
+[data-case-reaction][data-empty] { display: none; }
+.timeline_avatar[data-empty] { display: none; }
+@media screen and (min-width: 992px) {
+  /* Never taller than the screen, so the stats at the bottom stay visible */
+  .case-topics_item { height: min(56.25rem, 100svh); }
+}

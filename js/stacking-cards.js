@@ -7,8 +7,18 @@
 // Requires GSAP + ScrollTrigger. Note: the parent of the list may not be display:flex.
 
 function initStackingCardsParallax(){
-  const cards = document.querySelectorAll("[data-stacking-cards-item]");
-  
+  // Liike addition: group the cards per list, so two stacks on one page (case detail:
+  // topics + related cases) each animate on their own instead of chaining into each other.
+  const groups = new Map();
+  document.querySelectorAll("[data-stacking-cards-item]").forEach((card) => {
+    const list = card.parentElement;
+    if (!groups.has(list)) groups.set(list, []);
+    groups.get(list).push(card);
+  });
+  groups.forEach((cards) => initStackingGroup(cards));
+}
+
+function initStackingGroup(cards){
   if (cards.length < 2) return;
 
   cards.forEach((card, i) => {
@@ -42,7 +52,8 @@ function initStackingCardsParallax(){
     // Liike addition: the label above the list ([data-stacking-cards-tag]) travels along with
     // the first card, so it stays attached while that card moves down.
     if (i === 1) {
-      const tag = document.querySelector("[data-stacking-cards-tag]")
+      const scope = cards[0].closest("section, [data-case-topics]") || document
+      const tag = scope.querySelector("[data-stacking-cards-tag]")
       if (tag) tl.fromTo(tag,{ y: 0 },{ y: () => previousCard.offsetHeight * 0.5 }, "<")
     }
   });
