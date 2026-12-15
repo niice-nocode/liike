@@ -12,19 +12,20 @@
 /* Until js/team.js has picked the random members, only show the first ones */
 [data-team]:not([data-team-ready]) [data-team-item]:nth-child(n+5) { display: none; }
 
-/* Progressive blur (Figma: blur 30 on the card bottom, fading in upwards).
-   Five stacked backdrop-blur layers, each a bit lower and stronger, so the blur builds up
-   gradually without relying on mask-image (which some browsers ignore on backdrop-filter).
-   Webflow: .team_card > .team_blur > 5x .team_blur-layer (between photo and profile). */
-.team_blur {
+/* Gradient blur, light version (Figma: blur 30 on the card bottom, fading in upwards).
+   No live backdrop-filter: a second copy of the same CMS photo is blurred once with a normal
+   filter and faded in with a mask. The browser rasterises it once and only moves it on hover,
+   so scrolling and the momentum hover stay cheap.
+   Webflow: .team_card > img.team_image + img.team_image-blur (same CMS field) + .team_profile */
+.team_image-blur {
+  filter: blur(30px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 52%, #000 78%);
+  mask-image: linear-gradient(to bottom, transparent 52%, #000 78%);
+}
+.team_profile {
+  z-index: 1;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.18) 100%);
 }
-.team_blur-layer { -webkit-backdrop-filter: blur(var(--b)); backdrop-filter: blur(var(--b)); }
-.team_blur-layer:nth-child(1) { height: 100%; --b: 1px; }
-.team_blur-layer:nth-child(2) { height: 82%;  --b: 3px; }
-.team_blur-layer:nth-child(3) { height: 64%;  --b: 8px; }
-.team_blur-layer:nth-child(4) { height: 48%;  --b: 16px; }
-.team_blur-layer:nth-child(5) { height: 34%;  --b: 30px; }
-.team_profile { z-index: 1; }
+.team_card { contain: paint; }
 
 [data-momentum-hover-target] { will-change: transform; }

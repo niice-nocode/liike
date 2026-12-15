@@ -37,8 +37,6 @@
   transform: rotate(var(--timeline-message-rotate));
 }
 
-/* Safari needs the prefixed blur */
-.timeline_message { -webkit-backdrop-filter: blur(10px); }
 
 /* Tablet: pull the lanes in a bit so bubbles stay on screen */
 @media (max-width: 991px) {
