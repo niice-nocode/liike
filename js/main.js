@@ -8,4 +8,3 @@ import './highlight-marker.js';
 import './media-setup.js';
 import './number-odometer.js';
 import './cases.js';
-import './stacking-cards.js';

@@ -368,7 +368,11 @@ function initNumberOdometer() {
 function startNumberOdometer() {
   if (typeof window.gsap === "undefined" || typeof window.ScrollTrigger === "undefined") return;
   gsap.registerPlugin(ScrollTrigger);
-  const run = () => initNumberOdometer();
+  // Liike: expose the programmatic updater (used by cases.js to count up when a case is in view)
+  const run = () => {
+    window.liikeUpdateOdometer = initNumberOdometer();
+    document.dispatchEvent(new CustomEvent('odometer:ready'));
+  };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
   else run();
 }
