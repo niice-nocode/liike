@@ -36,3 +36,38 @@
   /* Never taller than the screen, so the stats at the bottom stay visible */
   .case-topics_item { height: min(56.25rem, 100svh); }
 }
+
+/* Masonry grid: images keep their own height, 4 columns (3 on tablet) */
+.case-grid_list { column-count: 4; column-gap: 1.8125rem; }
+.case-grid_item { break-inside: avoid; }
+@media screen and (max-width: 991px) {
+  .case-grid_list { column-count: 3; column-gap: 1.25rem; }
+  .case-grid_item { margin-bottom: 1.25rem; }
+}
+
+/* Mobile: the grid becomes a vertical swipe feed (TikTok-like). One image per view,
+   a small swipe snaps straight to the next. At the last image the page scrolls on. */
+@media screen and (max-width: 767px) {
+  [data-case-feed] {
+    column-count: 1;
+    height: min(80svh, calc((100vw - 2.5rem) * 1.7778));
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 1.25rem;
+    scrollbar-width: none;
+  }
+  [data-case-feed]::-webkit-scrollbar { display: none; }
+  [data-case-feed] > .case-grid_item {
+    height: 100%;
+    margin-bottom: 0;
+    border-radius: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  [data-case-feed] .case-grid_image { height: 100%; object-fit: cover; }
+}
+
+/* Social buttons without a link are hidden (see js) */
+[data-case-social][data-empty] { display: none; }

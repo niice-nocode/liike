@@ -7,6 +7,9 @@
 // 2. Hero cards swap places in a loop: center -> left -> (behind) -> right -> center.
 //    Positions live in css/case-detail.css ([data-case-slot]); JS only changes the slot.
 //    Loop pauses while the hero is out of view and is off for reduced motion.
+// 4. Socials buttons open in a new tab and hide when the CMS link is empty.
+// 5. Mobile swipe feed ([data-case-feed]) gets data-lenis-prevent, so Lenis leaves its
+//    native touch scrolling + snapping alone (desktop keeps Lenis smooth scroll over the grid).
 // 3. Topic cards ([data-case-topic]): card 1 gets the case colour, every next card is
 //    10% darker (HSL lightness -10 per card). Empty reactions / avatars are hidden.
 
@@ -113,11 +116,27 @@ function hideEmptyReactions() {
   });
 }
 
+function initSocialLinks() {
+  document.querySelectorAll('[data-case-social]').forEach((link) => {
+    const href = (link.getAttribute('href') || '').trim();
+    if (!href || href === '#') { link.setAttribute('data-empty', ''); return; }
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+  });
+}
+
+function initFeed() {
+  if (!window.matchMedia('(max-width: 767px)').matches) return;
+  document.querySelectorAll('[data-case-feed]').forEach((feed) => feed.setAttribute('data-lenis-prevent', ''));
+}
+
 function initCaseDetail() {
   initCaseColor();
   initHeroSwap();
   initTopicColors();
   hideEmptyReactions();
+  initSocialLinks();
+  initFeed();
 }
 
 if (document.readyState === 'loading') {
