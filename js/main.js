@@ -16,3 +16,4 @@ import './momentum-hover.js';
 import './cta-video.js';
 import './navigation.js';
 import './page-title-leave.js';
+import './case-detail.js';

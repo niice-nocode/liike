@@ -1,0 +1,28 @@
+/* ------------------------- Case detail (Projecten template) ------------------------- */
+
+/* Hero: the three story cards swap places in a loop (Figma "Swapping cards – animatie").
+   Slots mirror .cases_story.is-left / .is-right; "back" is the hidden pass behind the middle card. */
+[data-case-hero-stories] .cases_story[data-case-slot] {
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+[data-case-hero-stories] .cases_story[data-case-slot="center"] {
+  transform: none;
+  z-index: 3;
+}
+[data-case-hero-stories] .cases_story[data-case-slot="left"] {
+  transform: translate(-14.58em, 2.47em) rotate(-5.57deg);
+  z-index: 2;
+}
+[data-case-hero-stories] .cases_story[data-case-slot="right"] {
+  transform: translate(14.6em, 2.47em) rotate(5.57deg);
+  z-index: 2;
+}
+[data-case-hero-stories] .cases_story[data-case-slot="back"] {
+  transform: scale(0.92);
+  z-index: 0;
+  transition-duration: 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-case-hero-stories] .cases_story[data-case-slot] { transition: none; }
+}
