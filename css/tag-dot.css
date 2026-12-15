@@ -1,0 +1,44 @@
+/* ------------------------- Tag dot: heartbeat "live" pulse -------------------------
+   Element: .tag_dot (logo-lijst label "live in de social feed van")
+   Double beat (lub-dub) + fading ring, transform/opacity only (GPU, no layout).
+------------------------------------------------------------------------------------- */
+
+.tag_dot {
+  position: relative;
+  animation: tag-dot-beat 1.6s infinite;
+  will-change: transform;
+}
+
+.tag_dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: inherit;
+  animation: tag-dot-ring 1.6s infinite;
+  pointer-events: none;
+}
+
+/* Lub-dub: quick swell out, softer settle back */
+@keyframes tag-dot-beat {
+  0%   { transform: scale(1);    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  12%  { transform: scale(1.4);  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  26%  { transform: scale(1);    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  36%  { transform: scale(1.22); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  52%  { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+/* Ring expands and fades on the first beat */
+@keyframes tag-dot-ring {
+  0%   { transform: scale(1);   opacity: 0.5; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  60%  { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag_dot,
+  .tag_dot::after {
+    animation: none;
+  }
+}
