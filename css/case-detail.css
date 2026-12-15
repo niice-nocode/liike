@@ -49,7 +49,8 @@
    a small swipe snaps straight to the next. At the last image the page scrolls on. */
 @media screen and (max-width: 767px) {
   [data-case-feed] {
-    column-count: 1;
+    /* no multi-column here: with a fixed height, columns would overflow sideways */
+    columns: auto;
     height: min(80svh, calc((100vw - 2.5rem) * 1.7778));
     overflow-y: auto;
     scroll-snap-type: y mandatory;
