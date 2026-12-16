@@ -1,7 +1,7 @@
 // ------------------------- Mouse follow -------------------------
 // Liike: an element drifts and tilts a little towards the mouse (e.g. the 👀 above "Meer socials").
-// Webflow: add [data-mouse-follow] to the element. Keep its resting tilt in the CSS "rotate"
-// property (not "transform"), GSAP adds its x/y/rotation on top of that.
+// Webflow: add [data-mouse-follow] to the element. Its resting tilt (CSS rotate or transform)
+// is read once and kept: the mouse tilt is added on top of it.
 // Options (attributes on the element):
 //   data-mouse-follow-distance="28"  max movement in px (default 28)
 //   data-mouse-follow-rotate="10"    max extra tilt in degrees (default 10)
@@ -15,6 +15,7 @@ function initMouseFollow() {
 
   const states = items.map((el) => ({
     el,
+    base: gsap.getProperty(el, 'rotation') || 0,
     visible: false,
     distance: parseFloat(el.getAttribute('data-mouse-follow-distance')) || 28,
     rotate: parseFloat(el.getAttribute('data-mouse-follow-rotate')) || 10,
@@ -45,7 +46,7 @@ function initMouseFollow() {
       const dy = Math.max(-1, Math.min(1, (mouse.y - (r.top + r.height / 2)) / (window.innerHeight / 2)));
       s.toX(dx * s.distance);
       s.toY(dy * s.distance);
-      s.toR(dx * s.rotate);
+      s.toR(s.base + dx * s.rotate);
     });
   };
 
@@ -57,7 +58,7 @@ function initMouseFollow() {
   // Back to rest when the mouse leaves the window
   document.documentElement.addEventListener('mouseleave', () => {
     mouse = null;
-    states.forEach((s) => { s.toX(0); s.toY(0); s.toR(0); });
+    states.forEach((s) => { s.toX(0); s.toY(0); s.toR(s.base); });
   });
 }
 
