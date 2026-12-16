@@ -9,6 +9,10 @@
 //           .cases_stories [data-stacking-cards-img] [data-cases-stories]
 //             .cases_story [data-cases-story="left|center|right"]
 //
+// Also used on other pages (e.g. the culture cards): any [data-cases-stories] wrapper with
+// [data-cases-story="left|center|right"] children gets the same pop-in, no [data-cases] needed.
+// The case-detail hero ([data-case-hero-stories]) is skipped: case-detail.js animates that one.
+//
 // 1. Case counter "01/03" based on the number of cases shown.
 // 2. The three story cards pop in like a dealt hand of cards: the middle card first,
 //    then the side cards fan out from behind it to their tilted resting position.
@@ -25,14 +29,14 @@ function applyCaseCount(items) {
   });
 }
 
-function initStoryPopIn(items) {
+function initStoryPopIn() {
   if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  items.forEach((item) => {
-    const stories = item.querySelector('[data-cases-stories]');
-    if (!stories) return;
+  document.querySelectorAll('[data-cases-stories]:not([data-case-hero-stories])').forEach((stories) => {
+    if (stories.hasAttribute('data-cases-stories-initialized')) return;
+    stories.setAttribute('data-cases-stories-initialized', '');
     const center = stories.querySelector('[data-cases-story="center"]');
     const sides = stories.querySelectorAll('[data-cases-story="left"], [data-cases-story="right"]');
     if (!center) return;
@@ -80,8 +84,8 @@ function initCases() {
     const items = [...wrapper.querySelectorAll('[data-stacking-cards-item]')];
     if (!items.length) return;
     applyCaseCount(items);
-    initStoryPopIn(items);
   });
+  initStoryPopIn();
 }
 
 if (document.readyState === 'loading') {
