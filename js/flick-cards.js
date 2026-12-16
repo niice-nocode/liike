@@ -3,6 +3,8 @@
 //   - snappier: card tween 0.6s elastic.out(1.2, 1) -> 0.42s elastic.out(1, 0.75)
 //   - lower swipe threshold (0.1 -> 0.07) so a short flick already moves on
 //   - init wrapper (readyState) + guard when GSAP/Draggable did not load
+//   - Liike pop-in: the cards pop in on scroll (animates the inner .skills_card, so the
+//     Osmo transforms on [data-flick-cards-item] stay untouched)
 // Used in Section / Skills ("Wat we kunnen"). Needs at least 7 cards to drag.
 // -----------------------------------------------------------------------------
 
@@ -167,11 +169,54 @@ function initFlickCards() {
   });
 }
 
+// Liike: cards pop in from the centre outwards when the fan scrolls into view
+function initFlickCardsPopIn() {
+  if (typeof window.ScrollTrigger === 'undefined') return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll('[data-flick-cards-init]').forEach((slider) => {
+    const items = Array.from(slider.querySelectorAll('[data-flick-cards-item]'));
+    if (!items.length) return;
+    const total = items.length;
+
+    // Order: front card first, then its neighbours left/right
+    const distance = (i) => {
+      let d = Math.abs(i);
+      if (d > total / 2) d = total - d;
+      return d;
+    };
+    const inners = items.map((item) => item.firstElementChild).filter(Boolean);
+    gsap.set(inners, { autoAlpha: 0, scale: 0.4, yPercent: 30 });
+
+    ScrollTrigger.create({
+      trigger: slider,
+      start: 'top 75%',
+      once: true,
+      onEnter: () => {
+        inners.forEach((inner, i) => {
+          gsap.to(inner, {
+            autoAlpha: 1,
+            scale: 1,
+            yPercent: 0,
+            rotation: 0,
+            duration: 0.7,
+            ease: 'back.out(1.7)',
+            delay: distance(i) * 0.09,
+            clearProps: 'transform,opacity,visibility',
+          });
+        });
+      },
+    });
+  });
+}
+
 function startFlickCards() {
   if (!document.querySelector('[data-flick-cards-init]')) return;
   if (typeof window.gsap === 'undefined' || typeof window.Draggable === 'undefined') return;
   gsap.registerPlugin(Draggable);
   initFlickCards();
+  initFlickCardsPopIn();
 }
 
 if (document.readyState === 'loading') {

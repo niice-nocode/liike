@@ -80,3 +80,6 @@
 /* Heading spans lose their trailing space in Webflow; restore the word gap */
 .steps_heading-wrap .team_heading > span:not([class]),
 .skills_heading-wrap .team_heading > span:not([class]) { margin-right: 0.22em; }
+
+/* Wat we kunnen: bigger marker block behind the highlighted word (Figma 307 x 137) */
+.skills_heading-wrap .team_heading-highlight::before { inset: -0.05em -0.04em -0.1em; }
