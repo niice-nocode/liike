@@ -47,3 +47,10 @@
 @media screen and (max-width: 767px) {
   .section_cta-video:not(:has([data-cta-video-track])) { padding-bottom: 6rem; }
 }
+
+/* Culture card stats hold sentences, not numbers: let them wrap and stack on small screens */
+.case-topics_item.is-culture .cases_stat .text-style-label { white-space: normal; }
+@media screen and (max-width: 767px) {
+  .case-topics_item.is-culture .cases_stats { flex-direction: column; align-items: flex-start; row-gap: 1rem; }
+  .case-topics_item.is-culture .cases_stat.is-right { align-items: flex-start; }
+}
