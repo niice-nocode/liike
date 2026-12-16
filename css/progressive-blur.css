@@ -1,0 +1,61 @@
+/* ------------------------- Progressive Blur (Osmo Supply) -------------------------
+   Fixed blur at the bottom of the viewport, on every page (lives in Global / Nav).
+   Osmo markup + 5 layers kept as delivered. One change, for performance only:
+   in Osmo's version the top half of the 15em box has no blur at all (every mask starts at 50%+),
+   but the browser still pays for a backdrop on the full box. The box is halved to 7.5em and the
+   mask stops are remapped onto it ((p - 50%) * 2), so the visual result is the same at half the cost. */
+.progressive-blur {
+  z-index: 40;
+  pointer-events: none;
+  isolation: isolate;
+  contain: paint;
+  width: 100%;
+  height: 7.5em;
+  transform-style: preserve-3d;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.progressive-blur__layer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+
+.progressive-blur__layer.is--1 {
+  -webkit-backdrop-filter: blur(.09375em);
+  backdrop-filter: blur(.09375em);
+  -webkit-mask: linear-gradient(#0000 0%, #000 25% 50%, #0000 75%);
+  mask: linear-gradient(#0000 0%, #000 25% 50%, #0000 75%);
+}
+
+.progressive-blur__layer.is--2 {
+  -webkit-backdrop-filter: blur(.1875em);
+  backdrop-filter: blur(.1875em);
+  -webkit-mask: linear-gradient(#0000 25%, #000 50% 75%, #0000 100%);
+  mask: linear-gradient(#0000 25%, #000 50% 75%, #0000 100%);
+}
+
+.progressive-blur__layer.is--3 {
+  -webkit-backdrop-filter: blur(.375em);
+  backdrop-filter: blur(.375em);
+  -webkit-mask: linear-gradient(#0000 50%, #000 75% 100%);
+  mask: linear-gradient(#0000 50%, #000 75% 100%);
+}
+
+.progressive-blur__layer.is--4 {
+  -webkit-backdrop-filter: blur(.75em);
+  backdrop-filter: blur(.75em);
+  -webkit-mask: linear-gradient(#0000 64%, #000 84% 100%);
+  mask: linear-gradient(#0000 64%, #000 84% 100%);
+}
+
+.progressive-blur__layer.is--5 {
+  -webkit-backdrop-filter: blur(1.5em);
+  backdrop-filter: blur(1.5em);
+  -webkit-mask: linear-gradient(#0000 76%, #000 100%);
+  mask: linear-gradient(#0000 76%, #000 100%);
+}
