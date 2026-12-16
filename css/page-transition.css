@@ -1,0 +1,74 @@
+/* ------------------------- Page transition: card swipe (View Transitions) -------------------------
+   Liike: when you click to another page, the current page becomes a card that is swiped away
+   to the right like on Tinder, while the next page lies underneath as the next card and grows
+   back to full screen. Pure CSS (cross-document View Transitions): every page still loads
+   normally, so all scripts keep working. Browsers without support just navigate as usual.
+   Both pages must opt in, which this file does for the whole site.
+
+   Timeline (1.1s):
+   0.00 – 0.30  current page shrinks into a rounded card
+   0.25 – 0.85  card swipes off to the right with a tilt
+   0.35 – 1.10  next page (underneath, already a card) comes forward to full screen */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* The "table" the cards lie on */
+::view-transition {
+  background-color: #140151;
+}
+
+/* The fixed menu stays put instead of swiping along */
+.navigation_menu { view-transition-name: liike-nav; }
+.navigation_mobile { view-transition-name: liike-nav-mobile; }
+
+::view-transition-group(root) {
+  animation-duration: 1.1s;
+}
+
+/* Current page: the card that gets swiped */
+::view-transition-old(root) {
+  z-index: 2;
+  transform-origin: 50% 110%;
+  animation: liike-card-swipe-out 0.85s cubic-bezier(0.625, 0.05, 0, 1) both;
+}
+
+/* Next page: the card underneath */
+::view-transition-new(root) {
+  z-index: 1;
+  animation: liike-card-come-forward 1.1s cubic-bezier(0.625, 0.05, 0, 1) both;
+}
+
+@keyframes liike-card-swipe-out {
+  0% {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+  35% {
+    transform: scale(0.9);
+    clip-path: inset(0 round 1.5rem);
+  }
+  100% {
+    transform: translateX(125%) translateY(4%) rotate(16deg) scale(0.9);
+    clip-path: inset(0 round 1.5rem);
+  }
+}
+
+@keyframes liike-card-come-forward {
+  0%, 30% {
+    transform: scale(0.84) translateY(3%);
+    clip-path: inset(0 round 1.5rem);
+    filter: brightness(0.85);
+  }
+  100% {
+    transform: none;
+    clip-path: inset(0 round 0);
+    filter: none;
+  }
+}
+
+/* No swiping for people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
