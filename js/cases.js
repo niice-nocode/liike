@@ -12,6 +12,7 @@
 // Also used on other pages (e.g. the culture cards): any [data-cases-stories] wrapper with
 // [data-cases-story="left|center|right"] children gets the same pop-in, no [data-cases] needed.
 // The case-detail hero ([data-case-hero-stories]) is skipped: case-detail.js animates that one.
+// Optional: a [data-cases-message] bubble next to the stories (same parent) pops in last.
 //
 // 1. Case counter "01/03" based on the number of cases shown.
 // 2. The three story cards pop in like a dealt hand of cards: the middle card first,
@@ -40,10 +41,12 @@ function initStoryPopIn() {
     const center = stories.querySelector('[data-cases-story="center"]');
     const sides = stories.querySelectorAll('[data-cases-story="left"], [data-cases-story="right"]');
     if (!center) return;
+    const message = stories.parentElement && stories.parentElement.querySelector(':scope > [data-cases-message]');
+    const animated = message ? [center, ...sides, message] : [center, ...sides];
 
     const tl = gsap.timeline({
       paused: true,
-      onComplete: () => gsap.set([center, ...sides], { clearProps: 'transform,opacity,visibility' })
+      onComplete: () => gsap.set(animated, { clearProps: 'transform,opacity,visibility' })
     });
 
     // Middle card pops up from below, slightly tilted, and settles with an overshoot
@@ -67,6 +70,19 @@ function initStoryPopIn() {
       stagger: 0.08
     }, '-=0.4');
     tl.from(sides, { autoAlpha: 0, duration: 0.2, ease: 'none', stagger: 0.08 }, '<');
+
+    // Message bubble pops in last, like a notification landing on top of the cards
+    if (message) {
+      tl.from(message, {
+        y: 24,
+        scale: 0.6,
+        rotation: '+=8',
+        autoAlpha: 0,
+        transformOrigin: '0% 100%',
+        duration: 0.6,
+        ease: 'back.out(2)'
+      }, '-=0.35');
+    }
 
     ScrollTrigger.create({
       trigger: stories,
