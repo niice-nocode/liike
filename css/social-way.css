@@ -30,3 +30,55 @@
 @media (max-width: 767px) {
   .wheel-hero_float { display: none; }
 }
+
+/* Steps: image cards built by js/steps.js on the sticky stack */
+.steps_card {
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  will-change: transform;
+}
+.steps_card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.steps_back { will-change: transform; }
+
+/* ---------- Flick Cards (Osmo) — data-attribute CSS, class names mapped to Liike ---------- */
+[data-flick-cards-dragger] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+[data-flick-drag-status="grab"] [data-flick-cards-dragger] { cursor: grab; }
+[data-flick-drag-status="grabbing"] [data-flick-cards-dragger] { cursor: grabbing; }
+
+/* Position Slides (Figma: side cards show the photo at 40-50% on black) */
+[data-flick-cards-item-status] .skills_card-image {
+  transition: opacity 0.2s ease;
+  opacity: 0.4;
+}
+[data-flick-cards-item-status="2-before"] .skills_card-image,
+[data-flick-cards-item-status="2-after"] .skills_card-image {
+  transition: opacity 0.2s ease;
+  opacity: 0.5;
+}
+[data-flick-cards-item-status="active"] .skills_card-image { opacity: 1; }
+
+/* Title only on the front card */
+[data-flick-cards-item-status] .skills_card-title {
+  transition: opacity 0.3s cubic-bezier(0.625, 0.05, 0, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translate(0%, 15%) rotate(0.001deg);
+}
+[data-flick-cards-item-status="active"] .skills_card-title {
+  opacity: 1;
+  transform: translate(0%, 0%) rotate(0.001deg);
+}
+
+/* Webflow Designer: show the fan like on the live site */
+:is(.wf-design-mode, .w-editor) .skills_item:nth-child(1) { z-index: 4; }
+:is(.wf-design-mode, .w-editor) .skills_item:nth-child(2) { transform: translate(25%, 1%) rotate(10deg) scale(0.9); z-index: 3; }
+:is(.wf-design-mode, .w-editor) .skills_item:nth-child(3) { transform: translate(45%, 5%) rotate(15deg) scale(0.8); z-index: 2; }
+:is(.wf-design-mode, .w-editor) .skills_item:nth-last-child(1) { transform: translate(-25%, 1%) rotate(-10deg) scale(0.9); z-index: 3; }
+:is(.wf-design-mode, .w-editor) .skills_item:nth-last-child(2) { transform: translate(-45%, 5%) rotate(-15deg) scale(0.8); z-index: 2; }

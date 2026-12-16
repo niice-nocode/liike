@@ -20,3 +20,5 @@ import './case-detail.js';
 import './queued-scroll-reveal.js';
 import './mouse-follow.js';
 import './wheel-hero.js';
+import './steps.js';
+import './flick-cards.js';

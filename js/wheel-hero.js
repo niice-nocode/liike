@@ -34,8 +34,8 @@ const SLOTS = [
 
 // Smaller screens: keep the arc in view without covering the whole title
 const LAYOUTS = [
-  { max: 479, unit: (w, h) => h / FRAME.height * 0.62, cx: (w, u) => w + 260 * u, cy: 60 },
-  { max: 991, unit: (w, h) => h / FRAME.height * 0.7, cx: (w, u) => w + 360 * u, cy: 90 },
+  { max: 479, unit: (w, h) => h / FRAME.height * 0.42, cx: (w, u) => w + 420 * u, cy: 40 },
+  { max: 991, unit: (w, h) => h / FRAME.height * 0.55, cx: (w, u) => w + 420 * u, cy: 80 },
 ];
 const DEFAULT_LAYOUT = {
   unit: (w) => w / FRAME.width,
