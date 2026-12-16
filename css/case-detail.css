@@ -81,6 +81,8 @@
 .section_case-related + .dark-stage_component {
   margin-top: -2rem;
   background-color: transparent;
+  /* above the story cards of the last case (z-index 2), which reach into the overlap */
+  z-index: 3;
 }
 
 /* Topic label sticker (pop-in via js/sticker.js). Figma places it per card: cards 2 and 3
