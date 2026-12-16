@@ -75,3 +75,10 @@
 
 /* "Meer socials": dark heading with the white word on the blue block (as in Figma) */
 .team_heading.is-dark .team_heading-highlight { color: #fff; }
+
+/* Dark Stage after "Meer socials": slide over the last case card, so the rounded top of
+   the stage sits on the card instead of showing the lilac corners of the component. */
+.section_case-related + .dark-stage_component {
+  margin-top: -2rem;
+  background-color: transparent;
+}
