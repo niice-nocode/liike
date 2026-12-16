@@ -10,7 +10,7 @@
 }
 
 /* Until js/team.js has picked the random members, only show the first ones */
-[data-team]:not([data-team-ready]) [data-team-item]:nth-child(n+5) { display: none; }
+[data-team]:not([data-team-ready]):not([data-team-max="alles"]):not([data-team-max="all"]) [data-team-item]:nth-child(n+5) { display: none; }
 
 /* Gradient blur, light version (Figma: blur 30 on the card bottom, fading in upwards).
    No live backdrop-filter: a second copy of the same CMS photo is blurred once with a normal
