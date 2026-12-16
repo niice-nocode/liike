@@ -1,6 +1,6 @@
 /* ------------------------- The Social Way ------------------------- */
 
-/* Wheel Hero: same dark gradient + grain as the Dark Stage (Figma hero) */
+/* Ring Hero (Social Way): same dark gradient + grain as the Dark Stage (Figma hero) */
 .wheel-hero_bg {
   background-color: #140151;
   background-image:
@@ -18,18 +18,8 @@
   background-size: 240px 240px;
 }
 
-/* Cards are positioned by JS; hide them until placed to avoid a flash */
-[data-wheel] [data-wheel-card] { will-change: transform; visibility: hidden; }
-[data-wheel].is-ready [data-wheel-card] { visibility: visible; }
-.w-editor [data-wheel] [data-wheel-card],
-.wf-design-mode [data-wheel] [data-wheel-card] { visibility: visible; }
-
 /* Figma: first title block tilts 0.75deg on this hero */
-[data-wheel-hero] .hero_title-bg:not(.is-line-3) { transform: rotate(0.75deg); }
-
-@media (max-width: 767px) {
-  .wheel-hero_float { display: none; }
-}
+.section_video-hero[data-hero-rings] .hero_title-bg:not(.is-line-3) { transform: rotate(0.75deg); }
 
 /* Steps: image cards built by js/steps.js on the sticky stack */
 .steps_card {
