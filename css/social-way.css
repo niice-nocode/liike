@@ -82,3 +82,11 @@
 :is(.wf-design-mode, .w-editor) .skills_item:nth-child(3) { transform: translate(45%, 5%) rotate(15deg) scale(0.8); z-index: 2; }
 :is(.wf-design-mode, .w-editor) .skills_item:nth-last-child(1) { transform: translate(-25%, 1%) rotate(-10deg) scale(0.9); z-index: 3; }
 :is(.wf-design-mode, .w-editor) .skills_item:nth-last-child(2) { transform: translate(-45%, 5%) rotate(-15deg) scale(0.8); z-index: 2; }
+
+/* Webflow slot wrappers (unclassed div) must not break the flex/absolute layouts */
+.steps_list > div:not([class]),
+.skills_list > div:not([class]) { display: contents; }
+
+/* Heading spans lose their trailing space in Webflow; restore the word gap */
+.steps_heading-wrap .team_heading > span:not([class]),
+.skills_heading-wrap .team_heading > span:not([class]) { margin-right: 0.22em; }
