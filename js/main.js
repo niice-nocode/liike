@@ -19,3 +19,4 @@ import './page-title-leave.js';
 import './case-detail.js';
 import './queued-scroll-reveal.js';
 import './mouse-follow.js';
+import './page-transition.js';

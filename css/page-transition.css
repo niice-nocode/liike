@@ -5,6 +5,10 @@
    normally, so all scripts keep working. Browsers without support just navigate as usual.
    Both pages must opt in, which this file does for the whole site.
 
+   Back navigation (browser back button) swipes the card to the left instead (type "back",
+   set in a small inline script in the site <head>: pagereveal must be registered before the
+   first render). Forward navigations get a "LIIKE" stamp on the card (js/page-transition.js).
+
    Timeline (1.1s):
    0.00 – 0.30  current page shrinks into a rounded card
    0.25 – 0.85  card swipes off to the right with a tilt
@@ -47,18 +51,18 @@
   }
   35% {
     transform: scale(0.9);
-    clip-path: inset(0 round 1.5rem);
+    clip-path: inset(0 round 1.5rem 1.5rem 0 0);
   }
   100% {
     transform: translateX(125%) translateY(4%) rotate(16deg) scale(0.9);
-    clip-path: inset(0 round 1.5rem);
+    clip-path: inset(0 round 1.5rem 1.5rem 0 0);
   }
 }
 
 @keyframes liike-card-come-forward {
   0%, 30% {
     transform: scale(0.84) translateY(3%);
-    clip-path: inset(0 round 1.5rem);
+    clip-path: inset(0 round 1.5rem 1.5rem 0 0);
     filter: brightness(0.85);
   }
   100% {
@@ -66,6 +70,66 @@
     clip-path: inset(0 round 0);
     filter: none;
   }
+}
+
+/* Back: swipe to the left */
+html:active-view-transition-type(back)::view-transition-old(root) {
+  animation-name: liike-card-swipe-out-left;
+}
+
+@keyframes liike-card-swipe-out-left {
+  0% {
+    transform: none;
+    clip-path: inset(0 round 0);
+  }
+  35% {
+    transform: scale(0.9);
+    clip-path: inset(0 round 1.5rem 1.5rem 0 0);
+  }
+  100% {
+    transform: translateX(-125%) translateY(4%) rotate(-16deg) scale(0.9);
+    clip-path: inset(0 round 1.5rem 1.5rem 0 0);
+  }
+}
+
+/* "LIIKE" stamp: slammed onto the card, then flies off with it */
+.page-transition_stamp {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  z-index: 9999;
+  translate: -50% 0;
+  rotate: -14deg;
+  padding: 0.25em 0.6em;
+  border: 0.12em solid currentColor;
+  border-radius: 0.2em;
+  background-color: #fff;
+  color: #3805f5;
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  pointer-events: none;
+  view-transition-name: liike-stamp;
+}
+
+::view-transition-group(liike-stamp) {
+  z-index: 3;
+  animation-duration: 0.85s;
+}
+
+::view-transition-old(liike-stamp) {
+  transform-origin: 50% 50%;
+  animation: liike-stamp 0.85s cubic-bezier(0.625, 0.05, 0, 1) both;
+}
+
+@keyframes liike-stamp {
+  0% { opacity: 0; transform: scale(1.8) rotate(-8deg); }
+  18% { opacity: 0; transform: scale(1.8) rotate(-8deg); }
+  32% { opacity: 1; transform: scale(0.9) rotate(0deg); }
+  40% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 1; transform: translateX(110vw) translateY(4vh) rotate(16deg) scale(0.9); }
 }
 
 /* No swiping for people who prefer less motion */
