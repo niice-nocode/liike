@@ -3,7 +3,8 @@
 // multipliers) for groups of elements that move together but each with their own push, so they
 // shift against each other. Used by the timeline posts and Section / Big Image.
 // The parts may already carry GSAP/CSS transforms (scroll or pop-in animations), so the flick runs
-// on the separate CSS `translate` / `rotate` properties and stacks on top without fighting them.
+// on the separate CSS `translate` / `rotate` properties and stacks on top without fighting them
+// (a tilt set with the CSS `rotate` property in Webflow is kept: the flick is added to it).
 //
 // initMomentumParts(root, groups)
 //   root:   element whose mousemove gives the pointer speed (the section)
@@ -40,6 +41,15 @@ export function initMomentumParts(root, groups) {
 
     trigger.addEventListener('mouseenter', (e) => {
       list.forEach(({ el, strength, s }) => {
+        // Remember the resting state once (GSAP may have set rotate: none and moved the tilt into
+        // transform; a Webflow class may tilt with the rotate property) and restore it exactly after
+        if (!s.active) {
+          s.restRotate = el.style.rotate;
+          s.restTranslate = el.style.translate;
+          s.baseRotate = parseFloat(getComputedStyle(el).rotate) || 0; // 'none' -> 0
+          s.active = true;
+        }
+        const base = s.baseRotate;
         const { left, top, width, height } = el.getBoundingClientRect();
         const offsetX = e.clientX - (left + width / 2);
         const offsetY = e.clientY - (top + height / 2);
@@ -56,9 +66,9 @@ export function initMomentumParts(root, groups) {
           overwrite: true,
           onUpdate: () => {
             el.style.translate = s.x.toFixed(2) + 'px ' + s.y.toFixed(2) + 'px';
-            el.style.rotate = s.r.toFixed(2) + 'deg';
+            el.style.rotate = (base + s.r).toFixed(2) + 'deg';
           },
-          onComplete: () => { el.style.translate = ''; el.style.rotate = ''; }
+          onComplete: () => { el.style.translate = s.restTranslate; el.style.rotate = s.restRotate; s.active = false; }
         });
       });
     });
