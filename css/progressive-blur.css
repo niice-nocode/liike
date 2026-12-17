@@ -59,3 +59,7 @@
   -webkit-mask: linear-gradient(#0000 76%, #000 100%);
   mask: linear-gradient(#0000 76%, #000 100%);
 }
+
+/* Fade out when the footer's bottom row is in view (js/progressive-blur.js) */
+.progressive-blur { transition: opacity 0.4s ease; }
+[data-blur-off] .progressive-blur { opacity: 0; }
