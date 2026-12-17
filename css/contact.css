@@ -12,7 +12,24 @@
 
 @media screen and (max-width: 767px) {
   .section_contact { padding: 4.5rem 1.25rem; }
-  .contact-hero_info { left: 1.25rem; right: 1.25rem; bottom: 2.5rem; row-gap: 1.5rem; }
+  /* Mobile hero: title + contact block flow under each other instead of overlapping */
+  [data-hero-wheel].section_video-hero {
+    height: auto;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 14rem;
+    padding-bottom: 5.5rem;
+  }
+  [data-hero-wheel] .contact-hero_info {
+    position: relative;
+    left: auto; right: auto; bottom: auto;
+    width: 100%;
+    margin-top: 3rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    row-gap: 1.5rem;
+  }
   .contact-hero_row { flex-direction: column; align-items: flex-start; }
   .contact-hero_details { flex-direction: column; }
   .contact-hero_sticker { left: 1rem; top: 1rem; width: 7rem; height: 8.5rem; }
