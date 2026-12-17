@@ -4,6 +4,8 @@
    Values follow Figma 4886-3491 (1500 px frame). */
 
 .content_list { counter-reset: content-block; }
+/* The Webflow slot adds a wrapper div: let the blocks sit directly in the flex column (gap) */
+.content_list > div:not([class]) { display: contents; }
 .content-block_component { counter-increment: content-block; }
 .content-block_title::before {
   content: counter(content-block) ".";
