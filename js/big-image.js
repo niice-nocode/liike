@@ -1,9 +1,8 @@
 // ------------------------- Section / Big Image: stickers -------------------------
 // The two story stickers on the big photo pop in when the section scrolls into view.
 // (A scroll drift was tried and removed: moving them over the blended grain layer made scrolling stutter.)
-// Hover: the timeline/team momentum flick (js/momentum-parts.js). Entering either sticker pushes
-// both, the small left one harder than the large right one, so they shift against each other.
-// The big photo itself stays put (moving it over the grain layer is what stuttered before).
+// Hover: the team momentum flick (js/momentum-parts.js), per sticker: only the sticker you enter
+// moves. The big photo itself stays put (moving it over the grain layer is what stuttered before).
 //
 // Webflow structure:
 //   section [data-big-image]
@@ -15,7 +14,7 @@
 
 import { initMomentumParts } from './momentum-parts.js';
 
-const BIG_IMAGE_HOVER_STRENGTH = { down: 1.4, up: 0.6 }; // left (small) / right (large) sticker
+const BIG_IMAGE_HOVER_STRENGTH = 1; // same push as the team cards
 
 function initBigImageStickers() {
   if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
@@ -28,11 +27,10 @@ function initBigImageStickers() {
     const stickers = [...section.querySelectorAll('[data-big-image-sticker]')];
     if (!stickers.length || reduceMotion) return;
 
-    const parts = stickers.map((el) => ({
-      el,
-      strength: BIG_IMAGE_HOVER_STRENGTH[el.getAttribute('data-big-image-sticker')] || 1
-    }));
-    initMomentumParts(section, stickers.map((trigger) => ({ trigger, parts })));
+    initMomentumParts(section, stickers.map((el) => ({
+      trigger: el,
+      parts: [{ el, strength: BIG_IMAGE_HOVER_STRENGTH }]
+    })));
 
     // Pop in (left first, then right), like a sticker being slapped on
     const pop = gsap.timeline({ paused: true });

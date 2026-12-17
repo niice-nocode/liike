@@ -54,3 +54,6 @@
   .case-topics_item.is-culture .cases_stats { flex-direction: column; align-items: flex-start; row-gap: 1rem; }
   .case-topics_item.is-culture .cases_stat.is-right { align-items: flex-start; }
 }
+
+/* Big Image stickers: own compositor layer, so the hover flick doesn't repaint the photo/grain below */
+[data-big-image-sticker] { will-change: translate, rotate; }
