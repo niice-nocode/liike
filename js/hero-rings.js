@@ -122,10 +122,16 @@ function initHeroRings() {
 
   // Intro: fast spin that settles (Osmo easing) + cards fade in at random
   gsap.set(allCards, { autoAlpha: 0 });
-  const intro = gsap.timeline({ defaults: { ease: 'expo.inOut' } });
+  // On the first homepage visit the hero intro (js/hero-intro.js) starts the photos as step 3
+  const waitForIntro = document.documentElement.hasAttribute('data-hero-intro') && !window.__liikeHeroPhotos;
+  const intro = gsap.timeline({ defaults: { ease: 'expo.inOut' }, paused: waitForIntro });
   intro
     .fromTo(spin, { timeScale: 15 }, { timeScale: 1, duration: 2 })
     .to(allCards, { autoAlpha: 1, duration: 0.6, ease: 'power2.out', stagger: { amount: 0.8, from: 'random' } }, '<');
+  if (waitForIntro) {
+    window.addEventListener('liike:hero-photos', () => intro.play(), { once: true });
+    setTimeout(() => intro.paused() && intro.play(), 5000); // safety
+  }
 
   // Speed up while scrolling, ease back to resting speed (Osmo behaviour)
   let boost = null;

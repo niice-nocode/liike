@@ -1,0 +1,16 @@
+/* ------------------------- Home hero intro (first visit) -------------------------
+   An inline script in the site head sets html[data-hero-intro] before the first paint on the
+   homepage (first visit per browser session, or ?intro). Until js/hero-intro.js takes over, the
+   parts that animate in stay hidden, so nothing flashes. A safety timeout in the head script
+   removes the attribute if anything fails. */
+html[data-hero-intro] .section_hero .hero_title-text,
+html[data-hero-intro] .section_hero .hero_title-bg,
+html[data-hero-intro] .section_hero .tag_component,
+html[data-hero-intro] .navigation_logo-link,
+html[data-hero-intro] .navigation_menu,
+html[data-hero-intro] .navigation_dm,
+html[data-hero-intro] .navigation_mobile-header { opacity: 0; }
+
+/* Cookie banner waits until the intro is done, then fades in */
+.nn-bar-wrapper { transition: opacity 0.4s ease 0.2s; }
+html[data-hero-intro] .nn-bar-wrapper { opacity: 0; visibility: hidden; transition: none; }
