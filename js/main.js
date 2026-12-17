@@ -24,3 +24,5 @@ import './flick-cards.js';
 import './falling-chat.js';
 import './hero-wheel.js';
 import './big-image.js';
+import './vimeo-lightbox.js';
+import './cta-video-play.js';
