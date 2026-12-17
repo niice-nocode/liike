@@ -80,6 +80,27 @@
 #nn-cookie-declaration h2 { font-size: 2rem; }
 #nn-cookie-declaration h3 { font-size: 1.25rem; }
 #nn-cookie-declaration p { margin: 0; }
+/* nnconsent injects its own light-grey styles at runtime: bring them into the Liike look */
+#nn-cookie-declaration .nn-declaration { font-family: inherit; color: inherit; }
+#nn-cookie-declaration .nn-declaration-category {
+  margin-bottom: 0;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background-color: #ffffff;
+}
+#nn-cookie-declaration .nn-declaration > .nn-declaration-category + .nn-declaration-category { margin-top: 1rem; }
+#nn-cookie-declaration .nn-declaration-category-header { margin-bottom: 0; }
+#nn-cookie-declaration :is(.nn-declaration-category-desc, .nn-declaration-updated, .nn-declaration-no-cookies) {
+  margin: 0;
+  color: inherit;
+  font-size: 0.875rem;
+}
+#nn-cookie-declaration .nn-declaration-no-cookies { font-style: normal; }
+#nn-cookie-declaration .nn-declaration-header { margin-bottom: 0; }
+#nn-cookie-declaration .nn-declaration-title { margin: 0; }
+#nn-cookie-declaration .nn-declaration-table th { background-color: #f2ecfb; color: inherit; }
+#nn-cookie-declaration .nn-declaration-table td { color: inherit; }
+#nn-cookie-declaration .nn-declaration-footer { border-top-color: rgba(20, 1, 81, 0.15); color: inherit; opacity: 0.6; }
 #nn-cookie-declaration .nn-declaration > * + * { margin-top: 3rem; }
 #nn-cookie-declaration .nn-declaration > div > * + * { margin-top: 1rem; }
 #nn-cookie-declaration .nn-declaration-updated,
@@ -105,6 +126,7 @@
   font-size: 0.875rem;
 }
 #nn-cookie-declaration :is(th, td) {
+  color: inherit;
   padding: 0.625rem 0.75rem 0.625rem 0;
   border-bottom: 1px solid rgba(20, 1, 81, 0.15);
   text-align: left;
