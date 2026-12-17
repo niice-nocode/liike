@@ -21,3 +21,4 @@ import './queued-scroll-reveal.js';
 import './mouse-follow.js';
 import './steps.js';
 import './flick-cards.js';
+import './falling-chat.js';
