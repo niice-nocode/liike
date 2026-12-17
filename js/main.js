@@ -28,3 +28,4 @@ import './vimeo-lightbox.js';
 import './cta-video-play.js';
 import './cookie-consent.js';
 import './progressive-blur.js';
+import './logo-party.js';
