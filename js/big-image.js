@@ -1,14 +1,14 @@
 // ------------------------- Section / Big Image: stickers -------------------------
-// The two story stickers on the big photo pop in when the section scrolls into view,
-// then drift with the scroll: the large one (right) moves up, the small one (left) down.
+// The two story stickers on the big photo pop in when the section scrolls into view.
+// (A scroll drift was tried and removed: moving them over the blended grain layer made scrolling stutter.)
 //
 // Webflow structure:
 //   section [data-big-image]
 //     div [data-big-image-sticker="down"]  (small, left)
 //     div [data-big-image-sticker="up"]    (large, right)
 //
-// The tilt comes from the Webflow class (transform: rotate); GSAP keeps it and only adds
-// scale/opacity for the pop and yPercent for the drift, so both effects combine.
+// The tilt comes from the Webflow class (transform: rotate); GSAP keeps it and only animates
+// scale/opacity for the pop.
 
 function initBigImageStickers() {
   if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
@@ -37,16 +37,6 @@ function initBigImageStickers() {
       start: 'top 70%',
       once: true,
       onEnter: () => pop.play(),
-    });
-
-    // Drift with the scroll
-    stickers.forEach((el) => {
-      const up = el.getAttribute('data-big-image-sticker') === 'up';
-      gsap.fromTo(el, { yPercent: up ? 15 : -20 }, {
-        yPercent: up ? -15 : 20,
-        ease: 'none',
-        scrollTrigger: { trigger: section, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
     });
   });
 }
