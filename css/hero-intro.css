@@ -9,8 +9,12 @@ html[data-hero-intro] .section_hero .tag_component,
 html[data-hero-intro] .navigation_logo-link,
 html[data-hero-intro] .navigation_menu,
 html[data-hero-intro] .navigation_dm,
-html[data-hero-intro] .navigation_mobile-header,
-html[data-hero-intro] .section_hero + .section_logos { opacity: 0; }
+html[data-hero-intro] .navigation_mobile-header { opacity: 0; }
+
+/* Everything under the hero waits below the screen and slides up as step 4. Meanwhile the page
+   background takes the hero's bottom colour (#3805f5), so no white/grey strip shows under the hero. */
+html[data-hero-intro] .section_hero ~ * { transform: translateY(100vh); }
+html:is([data-hero-intro], [data-hero-intro-running]) body { background-color: #3805f5; }
 
 /* Cookie banner waits until the intro is done, then fades in */
 .nn-bar-wrapper { transition: opacity 0.4s ease 0.2s; }
