@@ -3,6 +3,7 @@
 //   1. the hero title rises line by line from below (each line clipped, like a text split per line)
 //   2. the blue marker stripes swipe in behind the lines
 //   3. the label pops on, the nav pops in and the photo rings start (their own intro in js/hero-rings.js)
+//   4. the light logos panel under the hero ('live in de feed' + logos) slides up into place
 // The inline head script sets html[data-hero-intro] before first paint; css/hero-intro.css keeps
 // the parts hidden until this runs. hero-rings.js waits for the 'liike:hero-photos' event.
 // Skipped with prefers-reduced-motion (the head script doesn't set the attribute then).
@@ -44,6 +45,8 @@ function initHeroIntro() {
   });
   if (label) gsap.set(label, { scale: 0.3, rotation: -14, opacity: 0 });
   gsap.set(nav, { y: -24, scale: 0.7, opacity: 0 });
+  const logos = hero.nextElementSibling && hero.nextElementSibling.matches('.section_logos') ? hero.nextElementSibling : null;
+  if (logos) gsap.set(logos, { y: () => Math.max(window.innerHeight - logos.getBoundingClientRect().top, 0) + 40, opacity: 1 });
   // Text that sits on a light stripe (line 3: blue text) starts white so it reads on the dark
   // hero, and takes its own colour when its stripe swipes in
   const textColors = texts.map((el) => getComputedStyle(el).color);
@@ -63,6 +66,8 @@ function initHeroIntro() {
     .to(label, { scale: 1, rotation: 0, opacity: 1, duration: 0.6, ease: 'back.out(2.5)' }, '-=0.1')
     .to(nav, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.08 }, '<0.05')
     .add(startPhotos, '<');
+  // 4. Logos panel slides up (before the cookie banner, which waits for onComplete)
+  if (logos) tl.to(logos, { y: 0, duration: 0.9, ease: 'expo.out', clearProps: 'transform' }, '-=0.2');
 }
 
 if (document.readyState === 'loading') {
