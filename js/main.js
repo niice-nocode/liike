@@ -23,3 +23,4 @@ import './steps.js';
 import './flick-cards.js';
 import './falling-chat.js';
 import './hero-wheel.js';
+import './big-image.js';
