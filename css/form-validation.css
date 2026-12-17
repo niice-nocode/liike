@@ -1,14 +1,32 @@
+/* ------------------------- Live Form Validation (Osmo) ------------------------- */
+/* Osmo state rules, mapped to the Liike field classes (form_field-icon is-error / is-success).
+   The state classes is--error / is--success / is--filled are set by js/form-validation.js. */
+
 /* Field: Error */
 [data-validate].is--error input,
 [data-validate].is--error textarea {
   border-color: #FF4C24;
 }
 
-[data-validate].is--error .form-field-icon.is--error {
+[data-validate].is--error .form_field-icon.is-error {
   opacity: 1;
+  color: #FF4C24;
 }
 
 /* Field: Success */
-[data-validate].is--success .form-field-icon.is--success {
+[data-validate].is--success .form_field-icon.is-success {
   opacity: 1;
+}
+
+/* Liike field look (Figma): grey border on focus, grey placeholder */
+.form_field-input:focus {
+  border-color: #b8b8b8;
+  outline: 0;
+}
+.form_field-input::placeholder {
+  color: #b8b8b8;
+}
+.form_submit:focus-visible {
+  outline: 2px solid #00fff0;
+  outline-offset: 2px;
 }

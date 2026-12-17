@@ -1,0 +1,19 @@
+/* ------------------------- Contact page ------------------------- */
+/* Hero wheel: cards are placed by js/hero-wheel.js; hide them until the first frame is set */
+[data-hero-wheel-card] { opacity: 0; transform-origin: 50% 50%; }
+[data-hero-wheel-ready] [data-hero-wheel-card] { opacity: 1; }
+
+@media screen and (max-width: 991px) {
+  .section_contact { padding: 6rem 2.5rem; }
+  .contact_component { flex-direction: column; row-gap: 3rem; }
+  .contact_form-wrap { width: 100%; max-width: 32rem; }
+  .contact-hero_sticker { left: 4rem; width: 11rem; height: 13.25rem; }
+}
+
+@media screen and (max-width: 767px) {
+  .section_contact { padding: 4.5rem 1.25rem; }
+  .contact-hero_info { left: 1.25rem; right: 1.25rem; bottom: 2.5rem; row-gap: 1.5rem; }
+  .contact-hero_row { flex-direction: column; align-items: flex-start; }
+  .contact-hero_details { flex-direction: column; }
+  .contact-hero_sticker { left: 1rem; top: 1rem; width: 7rem; height: 8.5rem; }
+}
