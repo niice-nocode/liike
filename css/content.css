@@ -1,0 +1,57 @@
+/* ------------------------- Content pages (privacy, voorwaarden) ------------------------- */
+/* Section / Content > .content_list > slot > Card / Content Block (article)
+   Numbers in front of the block titles go automatically (1., 2., ...), so editors only type the title.
+   Values follow Figma 4886-3491 (1500 px frame). */
+
+.content_list { counter-reset: content-block; }
+.content-block_component { counter-increment: content-block; }
+.content-block_title::before {
+  content: counter(content-block) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Rich text: everything Plus Jakarta 16 / 1.4 semibold, like the design.
+   A blank line in the editor (new paragraph) gives one line of space; H3 works as a sub-heading. */
+.content-block_content .text-rich-text {
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.content-block_content .text-rich-text p,
+.content-block_content .text-rich-text ul,
+.content-block_content .text-rich-text ol { margin-top: 0; margin-bottom: 0; }
+.content-block_content .text-rich-text > * + * { margin-top: 1.4em; }
+.content-block_content .text-rich-text > :is(h3, h4) + *,
+.content-block_content .text-rich-text > p + :is(ul, ol),
+.content-block_content .text-rich-text > :is(ul, ol) + p { margin-top: 0; }
+.content-block_content .text-rich-text :is(h3, h4) {
+  margin-bottom: 0;
+  font-family: inherit;
+  font-size: 1em;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: inherit;
+  text-transform: none;
+}
+.content-block_content .text-rich-text :is(ul, ol) { padding-left: 1.5rem; }
+.content-block_content .text-rich-text a { color: #3805f5; text-decoration: underline; }
+
+/* Intro in the hero: links in white, underlined */
+.content-hero_intro p { margin: 0; }
+.content-hero_intro p + p { margin-top: 1.4em; }
+.content-hero_intro a { color: inherit; text-decoration: underline; }
+
+@media screen and (max-width: 991px) {
+  .content-block_title { flex-basis: 16rem; font-size: 1.75rem; }
+}
+
+@media screen and (max-width: 767px) {
+  .section_content { padding: 2rem 1.25rem 6rem; }
+  .content_list { row-gap: 3.5rem; }
+  .content-block_component { flex-direction: column; row-gap: 1.25rem; }
+  .content-block_title { flex: none; padding-left: 2.25rem; font-size: 1.5rem; }
+  .content-block_content { flex: none; width: 100%; }
+}
