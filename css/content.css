@@ -139,3 +139,7 @@
   #nn-cookie-declaration h2 { font-size: 1.5rem; }
   #nn-cookie-declaration table { display: block; overflow-x: auto; }
 }
+
+/* Cookie consent (nnconsent): no floating cookie button bottom-left; preferences open via links
+   to #cookie-voorkeuren (js/cookie-consent.js) — e.g. the button on /cookies */
+.nn-floating-btn { display: none !important; }
