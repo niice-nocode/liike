@@ -1,0 +1,71 @@
+/* ------------------------- Page loader (homepage, first visit) -------------------------
+   A tiny inline script in the site head sets html[data-loader] before the first paint, so the
+   page never flashes before the loader. js/page-loader.js builds and plays the loader. */
+html[data-loader] { overflow: hidden; }
+html[data-loader] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background-color: #140151;
+}
+html[data-loader-ready] body::before { display: none; }
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  overflow: hidden;
+}
+.page-loader_panel {
+  position: absolute;
+  width: 50.5%;
+  height: 50.5%;
+  background-color: #140151;
+  will-change: transform;
+}
+.page-loader_panel.is-tl { top: 0; left: 0; }
+.page-loader_panel.is-tr { top: 0; right: 0; }
+.page-loader_panel.is-bl { bottom: 0; left: 0; }
+.page-loader_panel.is-br { bottom: 0; right: 0; }
+.page-loader_stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-loader_logo {
+  width: min(70vw, 34rem);
+  height: auto;
+  overflow: visible;
+}
+.page-loader_ping {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  color: #140151;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.25);
+  opacity: 0;
+}
+.page-loader_ping-heart { color: #3805f5; font-size: 1.1em; }
+.page-loader_ping.is-1 { left: 14%; top: 24%; }
+.page-loader_ping.is-2 { right: 12%; top: 33%; }
+.page-loader_ping.is-3 { left: 26%; bottom: 22%; }
+
+@media screen and (max-width: 767px) {
+  .page-loader_ping { font-size: 0.8125rem; padding: 0.5rem 0.75rem; }
+  .page-loader_ping.is-1 { left: 6%; top: 28%; }
+  .page-loader_ping.is-2 { right: 6%; top: 36%; }
+  .page-loader_ping.is-3 { left: 10%; bottom: 30%; }
+}
