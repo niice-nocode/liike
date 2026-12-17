@@ -69,7 +69,11 @@ function initHeroIntro() {
     .to(nav, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.08 }, '<0.05')
     .add(startPhotos, '<');
   // 4. Logos panel slides up (before the cookie banner, which waits for onComplete)
-  if (below.length) tl.to(below, { y: 0, duration: 0.9, ease: 'expo.out', clearProps: 'transform' }, '-=0.2');
+  // ScrollTriggers further down were measured while the page sat 100vh lower: re-measure once it's in place
+  if (below.length) tl.to(below, {
+    y: 0, duration: 0.9, ease: 'expo.out', clearProps: 'transform',
+    onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh()
+  }, '-=0.2');
 }
 
 if (document.readyState === 'loading') {
