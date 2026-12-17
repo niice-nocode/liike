@@ -576,5 +576,6 @@
 }
 
 /* CTA video as player trigger */
-[data-cta-video-player] { cursor: pointer; }
+/* the sticky wrapper has pointer-events: none (scroll passes through); the video itself must catch the cursor */
+.cta-video_media[data-cta-video-player] { pointer-events: auto; cursor: pointer; }
 [data-cta-video-play] { visibility: hidden; will-change: transform; }
