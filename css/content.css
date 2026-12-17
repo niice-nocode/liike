@@ -22,9 +22,7 @@
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.content-block_content .text-rich-text p,
-.content-block_content .text-rich-text ul,
-.content-block_content .text-rich-text ol { margin-top: 0; margin-bottom: 0; }
+.content-block_content .text-rich-text > * { margin-top: 0; margin-bottom: 0; }
 .content-block_content .text-rich-text > * + * { margin-top: 1.4em; }
 .content-block_content .text-rich-text > :is(h3, h4) + *,
 .content-block_content .text-rich-text > p + :is(ul, ol),
