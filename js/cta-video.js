@@ -29,7 +29,7 @@ function initCtaVideo() {
     // frame instead (the screen is narrow, so landscape would barely grow and leave empty space).
     const endW = () => isMobile()
       ? window.innerWidth - rem() * 2.5
-      : Math.min(window.innerWidth - rem() * 5, rem() * 88.625);
+      : window.innerWidth - rem() * 5; // 2.5rem side margin, like the footer and Figma (1418 of 1500)
     const endH = () => isMobile()
       ? Math.min(endW() * (1440 / 1080), window.innerHeight - rem() * 6)
       : Math.min(endW() * ratio, window.innerHeight - rem() * 4);
