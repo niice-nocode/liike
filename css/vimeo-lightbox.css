@@ -569,6 +569,24 @@
 }
 .vimeo-lightbox__close-bar { width: 1.125rem; height: 2px; }
 
+/* Close button: same springy feel as the Liike buttons (css/button.css easings).
+   Hover: pops up a bit and the cross turns; click: quick squash. */
+.vimeo-lightbox__close {
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.5s cubic-bezier(0.625, 0.05, 0, 1), visibility 0.5s,
+    scale 0.65s var(--button-ease-hover), rotate 0.65s var(--button-ease-hover);
+}
+.vimeo-lightbox__close-bar { transition: rotate 0.65s var(--button-ease-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .vimeo-lightbox__close:hover { scale: 1.12; rotate: -6deg; }
+  .vimeo-lightbox__close:hover .vimeo-lightbox__close-bar { rotate: 90deg; }
+}
+.vimeo-lightbox__close:active {
+  scale: 0.9;
+  transition: opacity 0.5s, visibility 0.5s, scale 0.15s var(--button-ease-click), rotate 0.65s var(--button-ease-hover);
+}
+.vimeo-lightbox__close:focus-visible { outline: 2px solid #00fff0; outline-offset: 3px; }
+
 @media screen and (max-width: 767px) {
   .vimeo-lightbox { padding: 1rem; }
   .vimeo-lightbox__interface { padding: 2.5rem 0.75rem 0.75rem; }
