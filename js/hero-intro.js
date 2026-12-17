@@ -16,6 +16,7 @@ function startPhotos() {
 
 function done() {
   document.documentElement.removeAttribute('data-hero-intro');
+  document.documentElement.removeAttribute('data-hero-intro-running');
   try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {}
 }
 
@@ -43,15 +44,21 @@ function initHeroIntro() {
   });
   if (label) gsap.set(label, { scale: 0.3, rotation: -14, opacity: 0 });
   gsap.set(nav, { y: -24, scale: 0.7, opacity: 0 });
+  // Text that sits on a light stripe (line 3: blue text) starts white so it reads on the dark
+  // hero, and takes its own colour when its stripe swipes in
+  const textColors = texts.map((el) => getComputedStyle(el).color);
+  gsap.set(texts, { color: '#ffffff' });
+  root.setAttribute('data-hero-intro-running', '');
   root.removeAttribute('data-hero-intro');
 
-  const tl = gsap.timeline({ delay: 0.15, onComplete: () => { try { sessionStorage.setItem(SEEN_KEY, '1'); } catch (e) {} } });
+  const tl = gsap.timeline({ delay: 0.15, onComplete: () => { gsap.set(texts, { clearProps: 'color' }); done(); } });
 
   // 1. Text rises per line
   tl.to(texts, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.12 })
     .set(lines, { clearProps: 'overflow' })
     // 2. Marker stripes swipe in behind the text
     .to(stripes, { scaleX: 1, duration: 0.55, ease: 'power3.inOut', stagger: 0.1 }, '-=0.35')
+    .to(texts, { color: (i) => textColors[i], duration: 0.3, ease: 'none', stagger: 0.1 }, '<0.25')
     // 3. Label pops, nav pops in, photos start
     .to(label, { scale: 1, rotation: 0, opacity: 1, duration: 0.6, ease: 'back.out(2.5)' }, '-=0.1')
     .to(nav, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.08 }, '<0.05')
