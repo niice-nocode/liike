@@ -29,3 +29,33 @@
 .team_card { contain: paint; }
 
 [data-momentum-hover-target] { will-change: transform; }
+
+/* ---------- Tablet/mobile: Overlapping Slider (Osmo) — js/team-slider.js sets the attributes ≤991px ---------- */
+[data-team] [data-overlap-slider-collection] {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  cursor: grab;
+}
+[data-team] [data-overlap-slider-collection]:active { cursor: grabbing; }
+[data-team] [data-overlap-slider-list] {
+  display: flex;
+  flex: none;
+  flex-flow: row nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+[data-team] [data-overlap-slider-item] {
+  flex: none;
+  width: 15rem;
+  max-width: 75vw;
+  margin-right: 1rem;
+}
+/* Cards waiting on the right run past the screen edge: clip there without breaking sticky (clip, not hidden) */
+@media (max-width: 991px) {
+  [data-team] { overflow-x: clip; }
+}

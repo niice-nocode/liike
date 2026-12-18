@@ -5,6 +5,7 @@ import './update-year.js';
 import './hero-rings.js';
 import './draggable-marquee.js';
 import './team.js';
+import './team-slider.js';
 import './highlight-marker.js';
 import './media-setup.js';
 import './number-odometer.js';
