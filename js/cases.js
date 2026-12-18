@@ -30,6 +30,20 @@ function applyCaseCount(items) {
   });
 }
 
+// 3. Accessibility: the story link holds only images (CMS alt text can be empty), so it gets a
+//    recognisable name from the case heading, e.g. "Bekijk case: EasyToys – Van taboe naar tijdlijn".
+function labelCaseLinks(items) {
+  items.forEach((item) => {
+    const link = item.querySelector('a.cases_stories, a[data-cases-stories]');
+    if (!link || link.hasAttribute('aria-label')) return;
+    const heading = item.querySelector('.cases_heading, h2, h3');
+    const text = heading
+      ? [...heading.childNodes].map((n) => n.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' – ')
+      : '';
+    if (text) link.setAttribute('aria-label', `Bekijk case: ${text}`);
+  });
+}
+
 function initStoryPopIn() {
   if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -100,6 +114,7 @@ function initCases() {
     const items = [...wrapper.querySelectorAll('[data-stacking-cards-item]')];
     if (!items.length) return;
     applyCaseCount(items);
+    labelCaseLinks(items);
   });
   initStoryPopIn();
 }

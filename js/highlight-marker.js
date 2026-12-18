@@ -91,6 +91,7 @@ function initHighlightMarkerTextReveal() {
     const split = SplitText.create(el, {
       type: "lines",
       linesClass: "highlight-marker-line",
+      aria: "none", // Liike: no aria-label on the <p> (not allowed on that role); the split lines stay readable
       autoSplit: true,
       onSplit(self) {
         const instance = el._highlightMarkerReveal;
