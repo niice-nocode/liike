@@ -1,0 +1,33 @@
+/* ------------------------- TEMP: iOS nav blur test (js/nav-blur-test.js) ------------------------- */
+/* 1 = current build (blur on a masked ::before inside the bar, bar's fixed parent is a 3D layer) */
+
+/* 2 = the bar itself built like the progressive blur wrapper (contain, own 3D layer), parent flat */
+html[data-navblur="2"] .navigation_mobile { transform: none; transform-style: flat; }
+html[data-navblur="2"] .navigation_mobile-bg { contain: paint; transform: translateZ(0); transform-style: preserve-3d; z-index: 0; }
+
+/* 3 = plain: blur straight on the bar, nothing else */
+html[data-navblur="3"] .navigation_mobile,
+html[data-navblur="4"] .navigation_mobile { transform: none; transform-style: flat; }
+html[data-navblur="3"] .navigation_mobile-bg,
+html[data-navblur="4"] .navigation_mobile-bg { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); isolation: auto; overflow: visible; }
+html[data-navblur="3"] .navigation_mobile-bg::before { display: none; }
+
+/* 4 = as 3, but the bar has no background colour of its own (Safari bug with colour + backdrop);
+   the colour sits on a layer inside it */
+html[data-navblur="4"] .navigation_mobile-bg { background-color: transparent !important; }
+html[data-navblur="4"] .navigation_mobile-bg::before {
+  -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask: none; mask: none;
+  border-radius: inherit; background-color: rgba(244, 244, 244, 0.2);
+  transition: background-color 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+}
+html[data-navblur="4"] [data-navigation-status="active"] .navigation_mobile-bg::before { background-color: var(--base-color-neutral--base-white, #f2ecfb); }
+
+/* 5 = separate fixed glass layer outside the bar (created by JS), the bar keeps only its colour */
+html[data-navblur="5"] .navigation_mobile-bg::before { display: none; }
+.navigation_glass {
+  position: fixed;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+@media (min-width: 992px) { .navigation_glass { display: none !important; } }
