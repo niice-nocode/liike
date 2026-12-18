@@ -8,3 +8,10 @@
   visibility: hidden;
   opacity: 0;
 }
+
+/* ---------- Hairline seams between a dark section and the light section below ----------
+   Rounded "lips" (light edge with radius) end exactly on the next section's top. On high-DPI phones
+   that edge often lands between device pixels and a hairline of the dark background shows through.
+   The next section starts 1px earlier (over the lip, same colour), so there is never a gap. */
+:is(.section_video-hero, .section_timeline, .section_big-image) + * { margin-top: -1px; }
+/* (.section_hero is left out: the logos panel below it already overlaps with its own negative margin) */
