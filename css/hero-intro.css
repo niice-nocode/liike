@@ -50,3 +50,10 @@ html:is([data-hero-intro], [data-hero-intro-running]) body { background-color: #
 /* Cookie banner waits until the intro is done, then fades in */
 .nn-bar-wrapper { transition: opacity 0.4s ease 0.2s; }
 html:is([data-hero-intro], [data-hero-intro-running]) .nn-bar-wrapper { opacity: 0; visibility: hidden; transition: none; }
+
+/* Mobile: the hero title is 6rem (Webflow, hero_title @ small) for the stacked 3-line hero.
+   A title with a single long line (e.g. contact: "Time to be social?") would run off the screen at
+   that size, so a one-line title keeps the original 3.5rem. Pure CSS, so nothing shifts on load. */
+@media (max-width: 767px) {
+  .hero_title:not(:has(> .hero_title-line ~ .hero_title-line)) { font-size: 3.5rem; }
+}
