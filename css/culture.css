@@ -60,7 +60,7 @@
 
 /* ---------- Culture cards on mobile: calmer layout ----------
    The stats ("Trendsetters", "Be brave", …) stay, but in the flow above the title instead of absolute
-   (they overlapped the title when a card has two stats). The white label sticker is hidden, so the title
+   (they overlapped the title when a card has two stats), 2.5rem above the title. The white label sticker is hidden, so the title
    sits 1.5rem (the card's row-gap, 24px on a 390 screen) above the text. */
 @media (max-width: 767px) {
   .case-topics_item.is-culture { padding-top: 3rem; }
@@ -71,5 +71,8 @@
     flex-direction: column;
     align-items: flex-start;
     row-gap: 1rem;
+    margin-bottom: 1rem; /* + the 1.5rem row-gap = 2.5rem (40px on a 390 screen) to the title */
   }
+  /* A card without stats: no empty block (and no extra gap) above the title */
+  .case-topics_item.is-culture .cases_stats.is-case-topic:empty { display: none; }
 }
