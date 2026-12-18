@@ -61,12 +61,15 @@ function addParty(svg) {
 }
 
 function initLogoParty() {
-  if (typeof window.gsap === 'undefined') return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const party = typeof window.gsap !== 'undefined'
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll(LOGO_SELECTOR).forEach((img) => {
-    inlineLogo(img).then((svg) => svg && addParty(svg)).catch(() => {});
+    // The mobile logo is always inlined: its colour switches (light bar / dark open menu) in css/navigation.css
+    const mobile = img.classList.contains('navigation_mobile-logo');
+    if (!party && !mobile) return;
+    inlineLogo(img).then((svg) => svg && party && addParty(svg)).catch(() => {});
   });
 }
 
