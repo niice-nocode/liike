@@ -66,15 +66,17 @@ function initHeroSwap() {
       const cfg = getConfig(i, currentIndex);
       const wraps = prevIndex !== undefined && Math.abs(diffOf(i, currentIndex) - diffOf(i, prevIndex)) > 1;
       card.setAttribute('data-flick-cards-item-status', diffOf(i, currentIndex) === 0 ? 'active' : 'side');
+      gsap.killTweensOf(card); // a running step (autoplay or a previous flick) never overrides this one
       card.style.zIndex = wraps ? 3 : cfg.z; // the wrapping card passes behind the middle card
       if (instant || reduced) {
         gsap.set(card, { x: cfg.x, y: cfg.y, rotation: cfg.rot, scale: 1 });
       } else if (wraps) {
-        gsap.timeline()
-          .to(card, { scale: 0.92, duration: 0.25, ease: 'power2.out' }, 0)
-          .to(card, { x: cfg.x, y: cfg.y, rotation: cfg.rot, duration: 0.6, ease: 'power3.inOut' }, 0)
-          .to(card, { scale: 1, duration: 0.3, ease: 'power2.out' }, 0.35)
-          .add(() => { card.style.zIndex = cfg.z; });
+        gsap.to(card, { scale: 0.92, duration: 0.25, ease: 'power2.out' });
+        gsap.to(card, { scale: 1, duration: 0.3, delay: 0.35, ease: 'power2.out' });
+        gsap.to(card, {
+          x: cfg.x, y: cfg.y, rotation: cfg.rot, duration: 0.6, ease: 'power3.inOut',
+          onComplete: () => { card.style.zIndex = cfg.z; }
+        });
       } else {
         gsap.to(card, { duration: 0.42, ease: 'elastic.out(1, 0.75)', x: cfg.x, y: cfg.y, rotation: cfg.rot, scale: 1 });
       }
@@ -129,7 +131,10 @@ function initHeroSwap() {
       pressClientX = this.pointerEvent.clientX;
       pressClientY = this.pointerEvent.clientY;
       wrap.setAttribute('data-flick-drag-status', 'grabbing');
-      cards.forEach((card) => gsap.killTweensOf(card));
+      cards.forEach((card) => {
+        gsap.killTweensOf(card);
+        card.style.zIndex = getConfig(cards.indexOf(card), activeIndex).z;
+      });
     },
 
     onDrag() {
