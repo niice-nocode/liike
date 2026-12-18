@@ -30,3 +30,4 @@ import './preferences-link.js'; // not 'cookie-consent.js': content blockers (e.
 import './progressive-blur.js';
 import './logo-party.js';
 import './hero-intro.js';
+import './heart-rain.js';

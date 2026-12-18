@@ -1,0 +1,36 @@
+/* ------------------------- Heart Rain (Emoji Rain Effect) - Osmo Supply -------------------------
+   Container + emoji styles from Osmo as delivered; the container is created by js/heart-rain.js.
+   Images: the Liike hearts (Webflow assets heart-1..4.avif). */
+.emoji-rain-container {
+  z-index: 150;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  position: fixed;
+  inset: 0%;
+  overflow: hidden;
+}
+
+.single-rain-emoji {
+  will-change: transform;
+  width: max(200px, 15vw);
+  position: absolute;
+}
+
+.single-rain-emoji.hidden {
+  opacity: 0;
+}
+
+.single-rain-emoji-image-heart-1,
+.single-rain-emoji-image-heart-2,
+.single-rain-emoji-image-heart-3,
+.single-rain-emoji-image-heart-4 {
+  background-position: 50%;
+  background-size: cover;
+  width: 100%;
+  padding-top: 100%;
+}
+.single-rain-emoji-image-heart-1 { background-image: url('https://cdn.prod.website-files.com/6b20f9daecef95e240225049/6b2500d01397ff97f47b3bc6_heart-1.avif'); }
+.single-rain-emoji-image-heart-2 { background-image: url('https://cdn.prod.website-files.com/6b20f9daecef95e240225049/6b2500d0e9f660b9fc4aebd7_heart-2.avif'); }
+.single-rain-emoji-image-heart-3 { background-image: url('https://cdn.prod.website-files.com/6b20f9daecef95e240225049/6b2500d02901b188e5b1fa8a_heart-3.avif'); }
+.single-rain-emoji-image-heart-4 { background-image: url('https://cdn.prod.website-files.com/6b20f9daecef95e240225049/6b2500d039c0095e70a46c23_heart-4.avif'); }
