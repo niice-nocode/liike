@@ -12,12 +12,9 @@ function fitHeroTitle(title) {
   if (!lines.length) return;
   const fs = parseFloat(getComputedStyle(title).fontSize);
   const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const box = title.parentElement;
-  const cs = getComputedStyle(box);
-  const available = Math.min(
-    box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
-    document.documentElement.clientWidth - 2 * SAFE_MARGIN_REM * rem
-  );
+  // The title's own wrapper shrinks to the text, so measure against the screen (and the section)
+  const section = title.closest('section') || document.documentElement;
+  const available = Math.min(section.clientWidth, document.documentElement.clientWidth) - 2 * SAFE_MARGIN_REM * rem;
   const widest = Math.max(...lines.map((l) => l.offsetWidth)) + 0.32 * fs;
   if (widest > available) title.style.fontSize = `${(fs * available) / widest}px`;
 }
