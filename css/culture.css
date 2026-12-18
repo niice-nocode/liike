@@ -64,7 +64,7 @@
    sits 1.5rem (the card's row-gap, 24px on a 390 screen) above the text. */
 @media (max-width: 767px) {
   .case-topics_item.is-culture { padding-top: 3rem; }
-  .case-topics_item.is-culture .case-topics_label-wrap { display: none; }
+  .case-topics_item .case-topics_label-wrap { display: none; } /* culture + case detail pages */
   .case-topics_item.is-culture .cases_stats.is-case-topic {
     position: static;
     order: -1;
