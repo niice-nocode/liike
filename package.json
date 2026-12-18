@@ -1,0 +1,11 @@
+{
+  "name": "liike-2027",
+  "private": true,
+  "description": "Custom code for the Liike Webflow site. Webflow loads dist/main.min.js and dist/main.min.css via jsDelivr, pinned to a commit.",
+  "scripts": {
+    "build": "esbuild js/main.js --bundle --minify --format=iife --target=es2020 --outfile=dist/main.min.js && esbuild css/main.css --bundle --minify --outfile=dist/main.min.css"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}

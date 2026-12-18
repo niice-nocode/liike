@@ -75,3 +75,21 @@ Activeer de jsDelivr links.
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/teamnaam/klantnaam-webflow-scripts/assets/css/main.css">
 <script src="https://cdn.jsdelivr.net/gh/teamnaam/klantnaam-webflow-scripts/assets/js/main.js"></script>
 -->
+
+## Build (performance)
+
+Webflow laadt niet de losse bestanden, maar twee gebundelde en geminificeerde bestanden:
+
+- `dist/main.min.js` (alle modules uit `js/main.js`, 1 request)
+- `dist/main.min.css` (alle stylesheets uit `css/main.css`, 1 request)
+
+Na elke wijziging in `js/` of `css/` eerst bouwen en `dist/` meecommitten:
+
+```bash
+npm install   # eenmalig
+npm run build
+git add -A && git commit -m "..."
+```
+
+Pin daarna in Webflow de commit in de head (`dist/main.min.css`) en footer (`dist/main.min.js`).
+Vendor-scripts (GSAP + plugins, Lenis) laden als één gecombineerde jsDelivr-request met `defer`.

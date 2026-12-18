@@ -3,13 +3,37 @@
    homepage (first visit per browser session, or ?intro). Until js/hero-intro.js takes over, the
    parts that animate in stay hidden, so nothing flashes. A safety timeout in the head script
    removes the attribute if anything fails. */
-html[data-hero-intro] .section_hero .hero_title-text,
-html[data-hero-intro] .section_hero .hero_title-bg,
 html[data-hero-intro] .section_hero .tag_component,
 html[data-hero-intro] .navigation_logo-link,
 html[data-hero-intro] .navigation_menu,
 html[data-hero-intro] .navigation_dm,
 html[data-hero-intro] .navigation_mobile-header { opacity: 0; }
+
+/* Steps 1 + 2 run as pure CSS, so they start at the first paint instead of waiting for the JS
+   (the hero title is the page's LCP element). js/hero-intro.js then lines steps 3 + 4 up with them.
+   Uses the individual translate/scale properties, so the stripes keep their own rotation (transform).
+   Timing mirrors the former GSAP timeline: rise 0.9s expo.out, 0.12s per line; stripes 0.55s
+   power3.inOut from 0.94s, 0.1s per line (alternating left/right); text colour follows its stripe. */
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line { overflow: clip; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-text {
+  animation: liike-hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
+             liike-hero-text-colour 0.3s linear both;
+}
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-bg {
+  transform-origin: 0% 50%;
+  animation: liike-hero-stripe 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(2) .hero_title-bg { transform-origin: 100% 50%; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(1) .hero_title-text { animation-delay: 0.15s, 1.19s; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(2) .hero_title-text { animation-delay: 0.27s, 1.29s; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(3) .hero_title-text { animation-delay: 0.39s, 1.39s; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(1) .hero_title-bg { animation-delay: 0.94s; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(2) .hero_title-bg { animation-delay: 1.04s; }
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .hero_title-line:nth-child(3) .hero_title-bg { animation-delay: 1.14s; }
+@keyframes liike-hero-rise { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes liike-hero-stripe { from { scale: 0 1; } to { scale: 1 1; } }
+/* Starts white (reads on the dark hero), then eases to the text's own colour */
+@keyframes liike-hero-text-colour { from { color: #ffffff; } }
 
 /* Everything under the hero waits below the screen and slides up as step 4. Meanwhile the page
    background takes the hero's bottom colour (#3805f5), so no white/grey strip shows under the hero. */

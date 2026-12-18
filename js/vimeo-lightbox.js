@@ -289,7 +289,8 @@ function initVimeoLightboxAdvanced() {
 //    so position: fixed is never trapped inside a sticky/animated section;
 //  - accepts a full Vimeo link in data-vimeo-lightbox-id (Webflow prop "Vimeo link") and keeps
 //    only the number; triggers without a valid id are switched off;
-//  - loads the Vimeo Player API only on pages that have a trigger;
+//  - loads the Vimeo Player API only when a visitor shows intent (hover, focus or touch on a
+//    trigger) instead of on page load; a click before it's ready is replayed once it is;
 //  - pauses Lenis smooth scroll while the lightbox is open.
 const VIMEO_API = 'https://player.vimeo.com/api/player.js';
 
@@ -330,9 +331,27 @@ function loadVimeoApi() {
   });
 }
 
+let vimeoReady = null;
+function readyVimeoLightbox() {
+  if (!vimeoReady) vimeoReady = loadVimeoApi().then(() => { initVimeoLightboxAdvanced(); window.__liikeVimeoInit = true; });
+  return vimeoReady;
+}
+
 function startVimeoLightbox() {
   if (!prepareVimeoLightbox()) return;
-  loadVimeoApi().then(initVimeoLightboxAdvanced).catch(() => {});
+  const TRIGGER = '[data-vimeo-lightbox-control="open"]';
+  const onIntent = (e) => {
+    if (e.target.closest && e.target.closest(TRIGGER)) readyVimeoLightbox().catch(() => {});
+  };
+  ['pointerover', 'focusin', 'touchstart'].forEach((t) => document.addEventListener(t, onIntent, { passive: true }));
+  // A click that comes before the player is set up: wait for it, then replay the click
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest(TRIGGER);
+    if (!btn || window.__liikeVimeoInit) return;
+    e.preventDefault();
+    e.stopPropagation();
+    readyVimeoLightbox().then(() => btn.click()).catch(() => {});
+  }, true);
 }
 
 if (document.readyState === 'loading') {
