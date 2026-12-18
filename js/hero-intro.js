@@ -22,6 +22,24 @@ function done() {
 }
 
 function initHeroIntro() {
+  try { runHeroIntro(); } catch (e) { finishNow(); }
+}
+
+// Safety net: whatever happens (an error, a browser that pauses or prerenders the page), the
+// page never stays hidden. Jumps the intro to its end state and clears everything it set.
+let introTl = null;
+let introBelow = [];
+function finishNow() {
+  try {
+    if (introTl) introTl.progress(1);
+    if (window.gsap && introBelow.length) gsap.set(introBelow, { clearProps: 'transform' });
+  } catch (e) {}
+  if (!window.__liikeHeroPhotos) startPhotos();
+  done();
+  try { window.ScrollTrigger && ScrollTrigger.refresh(); } catch (e) {}
+}
+
+function runHeroIntro() {
   const root = document.documentElement;
   if (!root.hasAttribute('data-hero-intro')) return;
   const hero = document.querySelector('.section_hero');
@@ -48,6 +66,7 @@ function initHeroIntro() {
   // Everything under the hero (logos panel 'live in de feed', then the rest of the page)
   const below = [];
   for (let el = hero.nextElementSibling; el; el = el.nextElementSibling) below.push(el);
+  introBelow = below;
   gsap.set(below, { y: window.innerHeight });
   // Text that sits on a light stripe (line 3: blue text) starts white so it reads on the dark
   // hero, and takes its own colour when its stripe swipes in
@@ -57,6 +76,9 @@ function initHeroIntro() {
   root.removeAttribute('data-hero-intro');
 
   const tl = gsap.timeline({ delay: 0.15, onComplete: () => { gsap.set(texts, { clearProps: 'color' }); done(); } });
+  introTl = tl;
+  // The intro takes ~3s; if it hasn't finished after 6s (timers still run when animation frames don't), force the end state
+  setTimeout(() => { if (root.hasAttribute('data-hero-intro-running')) finishNow(); }, 6000);
 
   // 1. Text rises per line
   tl.to(texts, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.12 })
