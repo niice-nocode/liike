@@ -58,8 +58,11 @@ function initNavTheme() {
 
   const update = () => {
     ticking = false;
-    if (!menu.getClientRects().length) return; // hidden (mobile); offsetParent is null for fixed elements
-    const r = menu.getBoundingClientRect();
+    // Desktop: probe under the menu pill. Mobile (menu hidden): probe under the logo of the bar,
+    // so the mobile logo turns dark on light backgrounds too (css/navigation.css)
+    const probe = menu.getClientRects().length ? menu : document.querySelector('.navigation_mobile-logo');
+    if (!probe || !probe.getClientRects().length) return; // offsetParent is null for fixed elements
+    const r = probe.getBoundingClientRect();
     const x = r.left + r.width / 2;
     const y = r.top + r.height / 2;
     const stack = document.elementsFromPoint(x, y);

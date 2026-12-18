@@ -55,6 +55,9 @@ img.navigation_mobile-logo { filter: brightness(0) invert(1); }
 svg.navigation_mobile-logo { color: var(--base-color-neutral--base-white, #f2ecfb); }
 svg.navigation_mobile-logo [fill]:not([fill="none"]) { fill: currentColor; }
 [data-navigation-status="active"] svg.navigation_mobile-logo { color: var(--base-color-brand--dark-blue, #140151); }
+/* Over light backgrounds ([data-nav-theme="light"], like on desktop) the closed bar's logo turns dark blue */
+[data-nav-on="light"] svg.navigation_mobile-logo { color: var(--base-color-brand--dark-blue, #140151); }
+[data-nav-on="light"] img.navigation_mobile-logo { filter: none; }
 
 /* Menu button: light square when closed, the square fades away when open (only the blue cross) */
 .navigation_toggle { transition: background-color 0.6s cubic-bezier(0.625, 0.05, 0, 1); }
