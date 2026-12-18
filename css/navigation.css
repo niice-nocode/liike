@@ -45,10 +45,15 @@
      blur renders reliably on top of the fixed/animated content underneath */
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
+  transition: background-color 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+}
+/* iOS Safari only rendered the blur of the bottom progressive blur, not of this bar. That one sits in
+   a fixed parent that is its own 3D/compositing layer, so the bar's fixed parent gets the same setup. */
+.navigation_mobile {
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
-  will-change: backdrop-filter;
-  transition: background-color 0.6s cubic-bezier(0.625, 0.05, 0, 1);
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
 }
 [data-navigation-status="active"] .navigation_mobile-bg { background-color: var(--base-color-neutral--base-white, #f2ecfb); }
 
