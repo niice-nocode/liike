@@ -30,5 +30,6 @@ import './cta-video-play.js';
 import './preferences-link.js'; // not 'cookie-consent.js': content blockers (e.g. Dia) block that name, which stops all JS
 import './progressive-blur.js';
 import './logo-party.js';
+import './hero-title-fit.js';
 import './hero-intro.js';
 import './heart-rain.js';
