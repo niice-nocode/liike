@@ -1,31 +1,17 @@
 /* ------------------------- Case detail (Projecten template) ------------------------- */
 
-/* Hero: the three story cards swap places in a loop (Figma "Swapping cards – animatie").
-   Slots mirror .cases_story.is-left / .is-right; "back" is the hidden pass behind the middle card. */
-[data-case-hero-stories] .cases_story[data-case-slot] {
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-  will-change: transform;
+/* Hero: the three story cards are a Flick Cards Slider (js/case-detail.js). GSAP sets the
+   positions; the dragger covers each card so a swipe/drag flicks to the next card. */
+[data-case-hero-stories] [data-flick-cards-dragger] {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+  touch-action: pan-y;
 }
-[data-case-hero-stories] .cases_story[data-case-slot="center"] {
-  transform: none;
-  z-index: 3;
-}
-[data-case-hero-stories] .cases_story[data-case-slot="left"] {
-  transform: translate(-14.58em, 2.47em) rotate(-5.57deg);
-  z-index: 2;
-}
-[data-case-hero-stories] .cases_story[data-case-slot="right"] {
-  transform: translate(14.6em, 2.47em) rotate(5.57deg);
-  z-index: 2;
-}
-[data-case-hero-stories] .cases_story[data-case-slot="back"] {
-  transform: scale(0.92);
-  z-index: 0;
-  transition-duration: 0.45s;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-case-hero-stories] .cases_story[data-case-slot] { transition: none; }
-}
+[data-case-hero-stories][data-flick-drag-status="grab"] [data-flick-cards-dragger] { cursor: grab; }
+[data-case-hero-stories][data-flick-drag-status="grabbing"] [data-flick-cards-dragger] { cursor: grabbing; }
+[data-case-hero-stories] .cases_story { will-change: transform; }
 
 /* Intro → topics: topic cards stack like the homepage cases (js/stacking-cards.js) */
 .case-topics_item:first-child { margin-top: 0; }
