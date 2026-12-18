@@ -1,6 +1,6 @@
 // ------------------------- Team: Overlapping Slider on tablet/mobile (Osmo Supply) -------------------------
 // On desktop the team stays a grid. Up to 991px the same CMS list becomes Osmo's Overlapping Slider:
-// drag (or arrow keys) and the cards behind slide under, shrink and tilt.
+// drag (or arrow keys) and the cards behind slide under, shrink and tilt. It loops endlessly.
 // No extra Webflow structure: this wrapper puts Osmo's attributes on the existing elements while the
 // breakpoint matches and removes them again (and GSAP reverts every inline style) above it.
 //   [data-team] section > div (init) > .team_collection (collection) > .team_list (list) > [data-team-item] (item)
@@ -8,8 +8,9 @@
 // Runs after js/team.js, so it works on the random selection that script keeps.
 
 // ---- Osmo's setupOverlappingSlider, as delivered, with two Liike changes (marked):
-//      touch-action pan-y (so the page still scrolls vertically on a phone), and it returns a cleanup.
-function setupOverlappingSlider(init) {
+//      touch-action pan-y (so the page still scrolls vertically on a phone), an endless loop option,
+//      and it returns a cleanup.
+function setupOverlappingSlider(init, loop = false) {
   // --- attributes with defaults
   const minScale = +(init.getAttribute('data-scale')  ?? 0.45);
   const maxRotation = +(init.getAttribute('data-rotate') ?? -8);
@@ -17,6 +18,27 @@ function setupOverlappingSlider(init) {
 
   const wrap = init.querySelector('[data-overlap-slider-collection]');
   const slider = init.querySelector('[data-overlap-slider-list]');
+  // Liike (loop): the list is the original set plus a copy before and after it; we start in the middle
+  // set and, once a move has settled, jump back by one set length. Cards behind the active one are
+  // stacked on top of each other, so the jump is invisible.
+  const originals = Array.from(init.querySelectorAll('[data-overlap-slider-item]'));
+  const setSize = originals.length;
+  let clones = [];
+  if (loop && setSize > 1) {
+    const listEl = init.querySelector('[data-overlap-slider-list]');
+    const makeClone = (el) => {
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('data-overlap-slider-clone', '');
+      c.querySelectorAll('a, button').forEach((a) => a.setAttribute('tabindex', '-1'));
+      return c;
+    };
+    const before = originals.map(makeClone);
+    const after = originals.map(makeClone);
+    before.forEach((c) => listEl.insertBefore(c, originals[0]));
+    after.forEach((c) => listEl.appendChild(c));
+    clones = before.concat(after);
+  }
   const slides = Array.from(init.querySelectorAll('[data-overlap-slider-item]'));
 
   if (!wrap || !slider || !slides.length) {
@@ -32,11 +54,28 @@ function setupOverlappingSlider(init) {
   let maxDrag = 0;
   let dragX = 0;
   let draggable;
+  let started = false;
+  let currentIndex = 0;
 
   // simple clamp that always uses latest maxDrag
   function clamp(value) {
     if (maxDrag <= 0) return 0;
     return Math.min(Math.max(value, 0), maxDrag);
+  }
+
+  // Liike (loop): keep the position inside the middle set
+  function normalize() {
+    if (!clones.length || spacing <= 0) return;
+    const idx = Math.round(dragX / spacing);
+    let shift = 0;
+    if (idx >= setSize * 2) shift = -setSize;
+    else if (idx < setSize) shift = setSize;
+    if (!shift) return;
+    dragX += shift * spacing;
+    currentIndex = Math.round(dragX / spacing);
+    gsap.set(slider, { x: -dragX });
+    if (draggable) draggable.update();
+    update();
   }
 
   function update() {
@@ -69,6 +108,9 @@ function setupOverlappingSlider(init) {
     spacing = slideW + gapRight;
     maxDrag = spacing * (slides.length - 1);
 
+    // Liike (loop): start on the first original card (middle set)
+    if (clones.length && !started) { dragX = setSize * spacing; currentIndex = setSize; started = spacing > 0; }
+
     // keep dragX within new bounds
     dragX = clamp(dragX);
     update();
@@ -99,6 +141,14 @@ function setupOverlappingSlider(init) {
     onThrowUpdate() {
       dragX = clamp(-this.x);
       update();
+    },
+    // Liike: keep the keyboard index in sync and wrap around when looping
+    onThrowComplete() {
+      currentIndex = spacing > 0 ? Math.round(dragX / spacing) : 0;
+      normalize();
+    },
+    onDragEnd() {
+      currentIndex = spacing > 0 ? Math.round(clamp(-this.endX) / spacing) : 0;
     }
   })[0];
 
@@ -110,7 +160,6 @@ function setupOverlappingSlider(init) {
 
   // keyboard navigation (arrow left/right)
   let active = false;
-  let currentIndex = 0;
 
   // helper function to switch slides
   function goToSlide(idx) {
@@ -127,7 +176,8 @@ function setupOverlappingSlider(init) {
         dragX = this.targets()[0].value;
         gsap.set(slider, { x: -dragX });
         update(); // animate overlap transforms properly
-      }
+      },
+      onComplete: () => { if (draggable) draggable.update(); normalize(); } // Liike (loop)
     });
 
     wrap.setAttribute("aria-label", `Slide ${idx + 1} of ${slides.length}`);
@@ -172,6 +222,7 @@ function setupOverlappingSlider(init) {
     io.disconnect();
     window.removeEventListener("keydown", onKey);
     if (draggable) draggable.kill();
+    clones.forEach((c) => c.remove());
     wrap.style.touchAction = '';
     wrap.style.userSelect = '';
     ['role', 'aria-roledescription', 'aria-label'].forEach((a) => wrap.removeAttribute(a));
@@ -199,7 +250,7 @@ function initTeamSlider() {
       collection.setAttribute('data-overlap-slider-collection', '');
       list.setAttribute('data-overlap-slider-list', '');
       items.forEach((item) => item.setAttribute('data-overlap-slider-item', ''));
-      const cleanup = setupOverlappingSlider(init);
+      const cleanup = setupOverlappingSlider(init, true); // loop: endless in both directions
       collection.setAttribute('aria-label', 'Ons team');
 
       return () => {

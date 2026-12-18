@@ -51,3 +51,8 @@
   [data-timeline-lane="1"] { --timeline-x: 3em; --timeline-message-x: 3em; }
   [data-timeline-lane="2"] { --timeline-x: calc(50% - 6em); --timeline-gap: 9em; --timeline-message-x: -4em; }
 }
+
+/* The lip (rounded light edge at the bottom) runs 1px into the next section so no hairline of the dark
+   background shows on high-DPI phones. Webflow clips this section (overflow: clip); keep the horizontal
+   clip but let that 1px through vertically. */
+.section_timeline { overflow-y: visible; }
