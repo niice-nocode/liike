@@ -39,16 +39,29 @@
   visibility: visible;
 }
 
-/* Bar: semi-transparent when closed, solid when open (Figma) */
+/* Bar: semi-transparent when closed, solid when open (Figma).
+   iOS Safari did not render a backdrop-filter set straight on this rounded bar, while the bottom
+   progressive blur (js/css progressive-blur) does render. So the glass is built the same way as that
+   one: the bar clips (isolation + overflow, keeps its radius) and the blur sits on a masked layer
+   inside it (::before), in a fixed parent that is its own 3D layer. */
 .navigation_mobile-bg {
-  /* Safari (iOS): prefixed + unprefixed in one rule, and its own compositing layer, so the glass
-     blur renders reliably on top of the fixed/animated content underneath */
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: none; /* the blur lives on ::before; a filter here would make the bar its backdrop root */
+  backdrop-filter: none;
+  isolation: isolate;
+  overflow: hidden;
   transition: background-color 0.6s cubic-bezier(0.625, 0.05, 0, 1);
 }
-/* iOS Safari only rendered the blur of the bottom progressive blur, not of this bar. That one sits in
-   a fixed parent that is its own 3D/compositing layer, so the bar's fixed parent gets the same setup. */
+.navigation_mobile-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  -webkit-mask: linear-gradient(#000, #000);
+  mask: linear-gradient(#000, #000);
+}
 .navigation_mobile {
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
@@ -121,3 +134,8 @@ svg.navigation_mobile-logo [fill]:not([fill="none"]) { fill: currentColor; }
   .navigation_pill, .navigation_overlay, .navigation_mobile-content, [data-navigation-item],
   .navigation_toggle .navigation_toggle-bar, .navigation_toggle, .navigation_mobile-logo { transition: none; }
 }
+
+/* iOS 26 Safari: the toolbar floats over the page. The site head sets viewport-fit=cover, so the page
+   runs on under the toolbar; the footer's dark bar grows by the bottom safe area, so no light strip
+   (the body colour) shows below the footer when the toolbar scales. */
+.footer_bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
