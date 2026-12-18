@@ -26,7 +26,7 @@ import './hero-wheel.js';
 import './big-image.js';
 import './vimeo-lightbox.js';
 import './cta-video-play.js';
-import './cookie-consent.js';
+import './preferences-link.js'; // not 'cookie-consent.js': content blockers (e.g. Dia) block that name, which stops all JS
 import './progressive-blur.js';
 import './logo-party.js';
 import './hero-intro.js';

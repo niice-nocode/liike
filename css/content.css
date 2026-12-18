@@ -141,5 +141,5 @@
 }
 
 /* Cookie consent (nnconsent): no floating cookie button bottom-left; preferences open via links
-   to #cookie-voorkeuren (js/cookie-consent.js) — e.g. the button on /cookies */
+   to #cookie-voorkeuren (js/preferences-link.js) — e.g. the button on /cookies */
 .nn-floating-btn { display: none !important; }
