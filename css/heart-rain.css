@@ -26,7 +26,8 @@
 .single-rain-emoji-image-heart-3,
 .single-rain-emoji-image-heart-4 {
   background-position: 50%;
-  background-size: cover;
+  background-size: contain; /* Liike: contain instead of Osmo's cover, the hearts are wider than tall */
+  background-repeat: no-repeat;
   width: 100%;
   padding-top: 100%;
 }
