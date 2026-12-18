@@ -3,11 +3,18 @@
    homepage (first visit per browser session, or ?intro). Until js/hero-intro.js takes over, the
    parts that animate in stay hidden, so nothing flashes. A safety timeout in the head script
    removes the attribute if anything fails. */
-html[data-hero-intro] .section_hero .tag_component,
-html[data-hero-intro] .navigation_logo-link,
-html[data-hero-intro] .navigation_menu,
-html[data-hero-intro] .navigation_dm,
-html[data-hero-intro] .navigation_mobile-header { opacity: 0; }
+/* Step 3 (label + nav pop) is CSS too, so everything visible in the hero is independent of the JS
+   download (LCP). Same timing as before: label at 1.59s, nav 0.08s apart from 1.64s, back.out easing. */
+html:is([data-hero-intro], [data-hero-intro-running]) .section_hero .tag_component {
+  animation: liike-hero-label 0.6s cubic-bezier(0.3, 2, 0.5, 1) 1.59s both;
+}
+html:is([data-hero-intro], [data-hero-intro-running]) :is(.navigation_logo-link, .navigation_menu, .navigation_dm, .navigation_mobile-header) {
+  animation: liike-hero-nav 0.6s cubic-bezier(0.3, 1.8, 0.5, 1) 1.64s both;
+}
+html:is([data-hero-intro], [data-hero-intro-running]) .navigation_menu { animation-delay: 1.72s; }
+html:is([data-hero-intro], [data-hero-intro-running]) .navigation_dm { animation-delay: 1.8s; }
+@keyframes liike-hero-label { from { opacity: 0; scale: 0.3; rotate: -14deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes liike-hero-nav { from { opacity: 0; scale: 0.7; translate: 0 -1.5rem; } to { opacity: 1; scale: 1; translate: 0 0; } }
 
 /* Steps 1 + 2 run as pure CSS, so they start at the first paint instead of waiting for the JS
    (the hero title is the page's LCP element). js/hero-intro.js then lines steps 3 + 4 up with them.
