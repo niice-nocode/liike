@@ -285,7 +285,8 @@ function initVimeoLightboxAdvanced() {
 // ------------------------- Liike init wrapper -------------------------
 // Everything above is Osmo's "Custom Vimeo Lightbox (Advanced)" as delivered; only its
 // DOMContentLoaded starter is replaced by this wrapper, which:
-//  - keeps one lightbox (Section / CTA Video can be on a page twice) and moves it to <body>,
+//  - keeps one lightbox (Section / CTA Video can be on a page twice) and moves it to <body>
+//    (and removes the inline display:none that hides it in the Designer),
 //    so position: fixed is never trapped inside a sticky/animated section;
 //  - accepts a full Vimeo link in data-vimeo-lightbox-id (Webflow prop "Vimeo link") and keeps
 //    only the number; triggers without a valid id are switched off;
@@ -299,6 +300,9 @@ function prepareVimeoLightbox() {
   if (!boxes.length) return false;
   boxes.slice(1).forEach((b) => b.remove());
   document.body.appendChild(boxes[0]);
+  // The embed carries style="display:none" so the player doesn't show (huge, unstyled) in the
+  // Webflow Designer, which doesn't load this repo's CSS. On the live site it's switched back on here.
+  boxes[0].style.removeProperty('display');
 
   let hasTrigger = false;
   document.querySelectorAll('[data-vimeo-lightbox-control="open"]').forEach((btn) => {
